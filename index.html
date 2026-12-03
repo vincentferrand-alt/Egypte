@@ -32,7 +32,7 @@
     </div>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <a href="#accueil">Accueil</a><a href="#frise">Frise</a><a href="#todo">À faire</a><a href="#documents">Documents</a><a href="#valises">Valises</a><a href="#infos">Infos pratiques</a><a href="#prive">Espace privé</a><a href="#app">Application</a>
+    <a href="#accueil">Accueil</a><a href="#perdu" class="tab-perdu">🆘 Je suis perdu</a><a href="#frise">Frise</a><a href="#todo">À faire</a><a href="#documents">Documents</a><a href="#valises">Valises</a><a href="#infos">Infos pratiques</a><a href="#prive">Espace privé</a><a href="#app">Application</a>
   </nav>
 </header>
 
@@ -40,6 +40,7 @@
 <!-- ACCUEIL -->
 <section id="accueil" class="hero">
   <div class="countdown" id="countdown"><span class="cd-n">–</span><span class="cd-l">jours avant le départ</span></div>
+  <a class="sos" href="#perdu"><span class="sos-i" aria-hidden="true">🆘</span><span><b>Je suis perdu</b><small>Aron · Sienna : ta fiche à montrer à un adulte</small></span></a>
   <h1>Marseille ⇄ Charm el-Cheikh</h1>
   <p class="lede">Du vendredi 25 décembre 2026 au mercredi 6 janvier 2027 · 2 adultes, 2 enfants (10 et 14 ans) · Turkish Airlines via Istanbul · hôtel all inclusive au bord de la mer Rouge.</p>
   <div class="grid4">
@@ -53,6 +54,19 @@
     <article class="item alert"><b>Arrivée à 4h le 26 décembre</b> Chambre prévue à partir de 14h. Demander une arrivée anticipée.</article>
     <article class="item alert"><b>Passeports des enfants</b> Obligatoires au check-in de l'hôtel, sinon l'enregistrement est refusé.</article>
   </div>
+</section>
+
+<!-- PERDU -->
+<section id="perdu">
+  <h2>Je suis perdu</h2>
+  <p class="sub">Choisis ton prénom, puis la langue. Montre l'écran à un adulte : un policier, un serveur, quelqu'un de l'hôtel.</p>
+  <div class="perdu-qui" id="perdu-qui"></div>
+  <div class="perdu-langues" id="perdu-langues" role="group" aria-label="Langue" hidden>
+    <button type="button" class="big-choice" data-lang="ar" lang="ar">عربي</button><button type="button" class="big-choice" data-lang="en" lang="en">English</button><button type="button" class="big-choice" data-lang="fr">Français</button>
+  </div>
+  <div id="perdu-carte"></div>
+  <p class="sub" id="perdu-msg" aria-live="polite"></p>
+  <button class="btn" id="perdu-fs" type="button">⛶ Afficher en grand</button>
 </section>
 
 <!-- FRISE -->
@@ -228,5 +242,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="private.js"></script>
+<script src="perdu.js"></script>
 </body>
 </html>

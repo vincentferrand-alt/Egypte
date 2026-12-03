@@ -128,7 +128,9 @@
     startPhotos();
     var first = true;
     unsub = ref.onSnapshot(function(s){
-      if(first || !box.contains(document.activeElement)){ render(s.exists ? s.data() : {}); first = false; }
+      var data = s.exists ? s.data() : {};
+      try { window.dispatchEvent(new CustomEvent('prive-data', {detail: {data: data, email: u.email}})); } catch(e){}
+      if(first || !box.contains(document.activeElement)){ render(data); first = false; }
     }, function(e){ box.innerHTML = ''; status.textContent = e.code === 'permission-denied' ? 'Le compte ' + u.email + ' n\'est pas autorisé.' : 'Erreur : ' + e.message; });
   });
   btnIn.addEventListener('click', function(){
