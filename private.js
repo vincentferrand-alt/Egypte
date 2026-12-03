@@ -57,12 +57,69 @@
     msg.textContent = e && e.code === 'permission-denied' ? 'Ce compte n\'est pas autorisé.' : 'Erreur : ' + (e && e.message || e);
   }
 
+
+  // ---- Galerie de photos (une photo par document voyage/photo-*, image réduite en JPEG) ----
+  var phBox = document.querySelector('#prive-photos'), phGrid = document.querySelector('#ph-grid');
+  var phAdd = document.querySelector('#ph-add'), phMsg = document.querySelector('#ph-msg');
+  var view = document.querySelector('#ph-view'), big = document.querySelector('#ph-big'), cap = document.querySelector('#ph-cap');
+  var photos = {}, unsubPh = null;
+  function showBig(id){ var p = photos[id]; if(!p) return; big.src = p.img; big.alt = p.titre; cap.textContent = p.titre; view.hidden = false;
+    try { if(view.requestFullscreen) view.requestFullscreen().catch(function(){}); } catch(e){} }
+  function closeBig(){ view.hidden = true; big.src = ''; try { if(document.fullscreenElement) document.exitFullscreen(); } catch(e){} }
+  document.querySelector('#ph-close').addEventListener('click', closeBig);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !view.hidden) closeBig(); });
+  function renderPhotos(){
+    var ids = Object.keys(photos).sort(function(a,b){ return (photos[a].titre||'').localeCompare(photos[b].titre||'', 'fr'); });
+    phGrid.innerHTML = ids.length ? ids.map(function(id){ var p = photos[id];
+      return '<div class="ph item"><button class="open" type="button" data-id="' + id + '" aria-label="Agrandir ' + esc(p.titre) + '"><img src="' + p.img + '" alt=""></button>' +
+        '<div class="cap"><span>' + esc(p.titre) + '</span>' + (editable ? '<button class="del" type="button" data-del="' + id + '">Supprimer</button>' : '') + '</div></div>'; }).join('')
+      : '<p class="sub">Aucune photo pour l\'instant.</p>';
+  }
+  phGrid.addEventListener('click', function(e){
+    var o = e.target.closest('[data-id]'); if(o){ showBig(o.dataset.id); return; }
+    var d = e.target.closest('[data-del]'); if(!d) return;
+    if(d.dataset.confirm !== '1'){ d.dataset.confirm = '1'; d.textContent = 'Confirmer ?'; setTimeout(function(){ d.dataset.confirm=''; d.textContent='Supprimer'; }, 4000); return; }
+    db.collection('voyage').doc(d.dataset.del).delete().catch(function(e){ phMsg.textContent = 'Erreur : ' + e.message; });
+  });
+  function shrink(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){ var im = new Image(); im.onload = function(){
+      var max = 1600, w = im.width, h = im.height, k = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w*k); c.height = Math.round(h*k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      var q = 0.8, url = c.toDataURL('image/jpeg', q);
+      while(url.length > 900000 && q > 0.3){ q -= 0.1; url = c.toDataURL('image/jpeg', q); }
+      cb(url.length > 900000 ? null : url);
+    }; im.onerror = function(){ cb(null); }; im.src = fr.result; };
+    fr.readAsDataURL(file);
+  }
+  document.querySelector('#ph-file').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0]; e.target.value = ''; if(!f) return;
+    var t = document.querySelector('#ph-titre').value.trim() || f.name.replace(/\.[^.]+$/, '');
+    phMsg.textContent = 'Préparation…';
+    shrink(f, function(url){
+      if(!url){ phMsg.textContent = 'Image illisible ou trop grande.'; return; }
+      db.collection('voyage').doc('photo-' + Date.now()).set({titre: t, img: url, ajout: new Date().toISOString()})
+        .then(function(){ phMsg.textContent = 'Photo ajoutée.'; document.querySelector('#ph-titre').value = ''; })
+        .catch(function(e){ phMsg.textContent = e.code === 'permission-denied' ? 'Seuls les parents peuvent ajouter des photos.' : 'Erreur : ' + e.message; });
+    });
+  });
+  function startPhotos(){
+    phBox.hidden = false; phAdd.hidden = !editable;
+    unsubPh = db.collection('voyage').onSnapshot(function(qs){
+      photos = {}; qs.forEach(function(d){ if(d.id.indexOf('photo-') === 0) photos[d.id] = d.data(); }); renderPhotos();
+    }, function(){ phBox.hidden = true; });
+  }
+  function stopPhotos(){ if(unsubPh){ unsubPh(); unsubPh = null; } phBox.hidden = true; phGrid.innerHTML = ''; photos = {}; }
+
   var unsub = null;
   auth.onAuthStateChanged(function(u){
     if(unsub){ unsub(); unsub = null; }
+    stopPhotos();
     if(!u){ status.textContent = 'Connectez-vous avec un compte Google autorisé pour voir les codes et numéros.'; btnIn.hidden = false; btnOut.hidden = true; box.innerHTML = ''; return; }
     editable = PARENTS.indexOf((u.email || '').toLowerCase()) >= 0;
     status.textContent = 'Connecté : ' + u.email; btnIn.hidden = true; btnOut.hidden = false;
+    startPhotos();
     var first = true;
     unsub = ref.onSnapshot(function(s){
       if(first || !box.contains(document.activeElement)){ render(s.exists ? s.data() : {}); first = false; }

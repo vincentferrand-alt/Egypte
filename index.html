@@ -193,6 +193,19 @@
   <p class="sub" id="prive-statut">Chargement…</p>
   <div class="pv-auth"><button id="btn-login" class="btn" type="button" hidden>Se connecter avec Google</button><button id="btn-logout" class="btn ghost" type="button" hidden>Se déconnecter</button></div>
   <div id="prive-contenu"></div>
+  <div id="prive-photos" hidden>
+    <h3>Photos des papiers</h3>
+    <p class="sub">Copies de secours, à montrer en cas de besoin. Les originaux restent obligatoires.</p>
+    <div class="pv-add" id="ph-add" hidden>
+      <label for="ph-titre" class="sr">Nom de la photo</label>
+      <input id="ph-titre" type="text" placeholder="Ex. : Passeport Aron">
+      <label class="btn" for="ph-file">Ajouter une photo</label>
+      <input id="ph-file" type="file" accept="image/*" class="sr">
+      <span id="ph-msg" class="sub" aria-live="polite"></span>
+    </div>
+    <div class="ph-grid" id="ph-grid"></div>
+  </div>
+  <div class="ph-view" id="ph-view" hidden><button class="btn" id="ph-close" type="button">Fermer</button><img id="ph-big" alt=""><p id="ph-cap"></p></div>
 </section>
 
 <!-- APP -->
