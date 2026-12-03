@@ -6,6 +6,7 @@
   var status = document.querySelector('#prive-statut');
   var btnIn = document.querySelector('#btn-login');
   var btnOut = document.querySelector('#btn-logout');
+  if(typeof firebase === 'undefined'){ status.textContent = "Connexion internet nécessaire pour ouvrir l'espace privé la première fois."; btnIn.hidden = true; return; }
   if(!cfg || !cfg.apiKey){ status.textContent = "L'espace privé n'est pas encore configuré."; btnIn.hidden = true; return; }
 
   firebase.initializeApp(cfg);
