@@ -32,7 +32,7 @@
     </div>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <a href="#accueil">Accueil</a><a href="#frise">Frise</a><a href="#todo">À faire</a><a href="#documents">Documents</a><a href="#valises">Valises</a><a href="#infos">Infos pratiques</a><a href="#app">Application</a>
+    <a href="#accueil">Accueil</a><a href="#frise">Frise</a><a href="#todo">À faire</a><a href="#documents">Documents</a><a href="#valises">Valises</a><a href="#infos">Infos pratiques</a><a href="#prive">Espace privé</a><a href="#app">Application</a>
   </nav>
 </header>
 
@@ -187,6 +187,14 @@
   <p class="src">Sources : <a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/egypte/conseils-aux-voyageurs-entree-sejour" target="_blank" rel="noopener">France Diplomatie</a> (mise à jour du 21/09/2026), <a href="https://www.turkishairlines.com/en-ua/any-questions/transfer-transit-passengers/" target="_blank" rel="noopener">Turkish Airlines</a>, <a href="https://www.marseille-airport.com/flights-and-destinations/air-travel/airlines-list" target="_blank" rel="noopener">aéroport Marseille-Provence</a>.</p>
 </section>
 
+<!-- PRIVE -->
+<section id="prive">
+  <h2>Espace privé</h2>
+  <p class="sub" id="prive-statut">Chargement…</p>
+  <div class="pv-auth"><button id="btn-login" class="btn" type="button" hidden>Se connecter avec Google</button><button id="btn-logout" class="btn ghost" type="button" hidden>Se déconnecter</button></div>
+  <div id="prive-contenu"></div>
+</section>
+
 <!-- APP -->
 <section id="app">
   <h2>Installer le guide sur le téléphone</h2>
@@ -200,5 +208,10 @@
 </main>
 <footer class="foot">Guide préparé le 3 décembre 2026. Vérifiez les horaires dans l'appli Turkish Airlines la semaine du départ.</footer>
 <script src="app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="private.js"></script>
 </body>
 </html>

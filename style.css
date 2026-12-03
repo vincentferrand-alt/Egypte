@@ -90,6 +90,10 @@ h3{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sea
 .noresult{text-align:center;color:var(--muted);padding:24px}
 mark{background:var(--mark);color:inherit;border-radius:3px}
 .hide{display:none!important}
+.pv label{display:block;margin-bottom:4px}
+.pv textarea,#pv-json{width:100%;font:inherit;font-family:var(--mono);font-size:.88rem;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--fg);resize:vertical}
+.pv-auth,.pv-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pv-import{margin-top:8px;display:grid;gap:8px}.pv-import summary{cursor:pointer;color:var(--muted);font-size:.88rem}
 @media (max-width:560px){
   html{scroll-padding-top:150px}
   .lbl{display:none}
