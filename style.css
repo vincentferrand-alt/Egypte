@@ -96,6 +96,11 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 .pv-import{margin-top:8px;display:grid;gap:8px}.pv-import summary{cursor:pointer;color:var(--muted);font-size:.88rem}
 .pv-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pv-add input[type=text]{flex:1 1 200px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+#ph-cat{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.ph-bloc{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.ph-bloc h4{margin:0;font-size:1rem;display:flex;justify-content:space-between;align-items:baseline}
+.ph-bloc h4 span{font-size:.78rem;color:var(--muted);font-weight:600}
+#ph-grid{display:grid;gap:12px}
 .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .ph{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;min-width:0}
 .ph button.open{border:0;padding:0;background:var(--bg);cursor:zoom-in;aspect-ratio:4/3}

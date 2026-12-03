@@ -68,12 +68,18 @@
   function closeBig(){ view.hidden = true; big.src = ''; try { if(document.fullscreenElement) document.exitFullscreen(); } catch(e){} }
   document.querySelector('#ph-close').addEventListener('click', closeBig);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !view.hidden) closeBig(); });
+  var CATS = [['passeport','Passeports'],['cni','Cartes d\'identité'],['avion','Documents d\'avion'],['activite','Activités'],['divers','Captures diverses']];
+  function card(id){ var p = photos[id];
+    return '<div class="ph item"><button class="open" type="button" data-id="' + id + '" aria-label="Agrandir ' + esc(p.titre) + '"><img src="' + p.img + '" alt=""></button>' +
+      '<div class="cap"><span>' + esc(p.titre) + '</span>' + (editable ? '<button class="del" type="button" data-del="' + id + '">Supprimer</button>' : '') + '</div></div>'; }
   function renderPhotos(){
-    var ids = Object.keys(photos).sort(function(a,b){ return (photos[a].titre||'').localeCompare(photos[b].titre||'', 'fr'); });
-    phGrid.innerHTML = ids.length ? ids.map(function(id){ var p = photos[id];
-      return '<div class="ph item"><button class="open" type="button" data-id="' + id + '" aria-label="Agrandir ' + esc(p.titre) + '"><img src="' + p.img + '" alt=""></button>' +
-        '<div class="cap"><span>' + esc(p.titre) + '</span>' + (editable ? '<button class="del" type="button" data-del="' + id + '">Supprimer</button>' : '') + '</div></div>'; }).join('')
-      : '<p class="sub">Aucune photo pour l\'instant.</p>';
+    var known = CATS.map(function(c){ return c[0]; });
+    phGrid.innerHTML = CATS.map(function(c){
+      var ids = Object.keys(photos).filter(function(id){ var k = photos[id].cat; return c[0] === 'divers' ? (k === 'divers' || known.indexOf(k) < 0) : k === c[0]; })
+        .sort(function(a,b){ return (photos[a].titre||'').localeCompare(photos[b].titre||'', 'fr'); });
+      return '<section class="ph-bloc" aria-label="' + c[1] + '"><h4>' + c[1] + '<span>' + ids.length + ' photo' + (ids.length > 1 ? 's' : '') + '</span></h4>' +
+        (ids.length ? '<div class="ph-grid">' + ids.map(card).join('') + '</div>' : '<p class="sub">Aucune photo.</p>') + '</section>';
+    }).join('');
   }
   phGrid.addEventListener('click', function(e){
     var o = e.target.closest('[data-id]'); if(o){ showBig(o.dataset.id); return; }
@@ -99,7 +105,7 @@
     phMsg.textContent = 'Préparation…';
     shrink(f, function(url){
       if(!url){ phMsg.textContent = 'Image illisible ou trop grande.'; return; }
-      db.collection('voyage').doc('photo-' + Date.now()).set({titre: t, img: url, ajout: new Date().toISOString()})
+      db.collection('voyage').doc('photo-' + Date.now()).set({titre: t, cat: document.querySelector('#ph-cat').value, img: url, ajout: new Date().toISOString()})
         .then(function(){ phMsg.textContent = 'Photo ajoutée.'; document.querySelector('#ph-titre').value = ''; })
         .catch(function(e){ phMsg.textContent = e.code === 'permission-denied' ? 'Seuls les parents peuvent ajouter des photos.' : 'Erreur : ' + e.message; });
     });

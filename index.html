@@ -197,13 +197,15 @@
     <h3>Photos des papiers</h3>
     <p class="sub">Copies de secours, à montrer en cas de besoin. Les originaux restent obligatoires.</p>
     <div class="pv-add" id="ph-add" hidden>
+      <label for="ph-cat" class="sr">Type de document</label>
+      <select id="ph-cat"><option value="passeport">Passeport</option><option value="cni">CNI</option><option value="avion">Documents d'avion</option><option value="activite">Activités</option><option value="divers">Captures diverses</option></select>
       <label for="ph-titre" class="sr">Nom de la photo</label>
       <input id="ph-titre" type="text" placeholder="Ex. : Passeport Aron">
       <label class="btn" for="ph-file">Ajouter une photo</label>
       <input id="ph-file" type="file" accept="image/*" class="sr">
       <span id="ph-msg" class="sub" aria-live="polite"></span>
     </div>
-    <div class="ph-grid" id="ph-grid"></div>
+    <div id="ph-grid"></div>
   </div>
   <div class="ph-view" id="ph-view" hidden><button class="btn" id="ph-close" type="button">Fermer</button><img id="ph-big" alt=""><p id="ph-cap"></p></div>
 </section>
