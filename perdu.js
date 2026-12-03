@@ -37,7 +37,7 @@
     var f = state.fiche;
     langs.querySelectorAll('[data-lang]').forEach(function(b){ var on = b.dataset.lang === state.lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     if(!f || !f.enfants){ who.innerHTML = ''; card.innerHTML = '';
-      msg.textContent = 'La fiche apparaît après une première connexion dans l\'Espace privé, sur ce téléphone.'; return; }
+      msg.textContent = state.moi ? 'Connecté, mais les informations de la fiche (téléphones, hôtel) n\'ont pas encore été enregistrées. Un parent doit les coller dans Espace privé > Importer des données (JSON).' : 'La fiche apparaît après une première connexion dans l\'Espace privé, sur ce téléphone.'; return; }
     msg.textContent = '';
     var ids = Object.keys(f.enfants), mien = sonId();
     if(mien) state.enfant = mien;
