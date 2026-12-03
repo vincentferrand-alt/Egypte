@@ -70,10 +70,21 @@
     sections.forEach(function(s){ io.observe(s); });
   }
 
-  // Plein écran
-  var fs = document.querySelector('#btn-fs');
+  // Application installée ? (écran d'accueil Android ou iPhone)
+  var installee = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: minimal-ui)').matches)) || navigator.standalone === true;
+  if(installee){
+    document.documentElement.classList.add('installee');
+    var sApp = document.querySelector('#app'), tApp = document.querySelector('#tab-app');
+    if(sApp) sApp.remove(); if(tApp) tApp.remove();
+  }
+
+  // Plein écran : seulement dans le navigateur. Dans l'appli installée, le bouton devient « Mettre à jour ».
+  var fs = document.querySelector('#btn-fs'), majBtn = document.querySelector('#btn-maj');
   var de = document.documentElement;
-  if(!(de.requestFullscreen || de.webkitRequestFullscreen)){ fs.hidden = true; }
+  function fsLabel(){ var on = document.fullscreenElement || document.webkitFullscreenElement; fs.querySelector('.lbl').textContent = on ? 'Quitter le plein écran' : 'Plein écran'; fs.setAttribute('aria-label', on ? 'Quitter le plein écran' : 'Plein écran'); }
+  if(installee || !(de.requestFullscreen || de.webkitRequestFullscreen)){ fs.hidden = true; }
+  if(installee){ majBtn.hidden = false; }
+  document.addEventListener('fullscreenchange', fsLabel); document.addEventListener('webkitfullscreenchange', fsLabel);
   fs.addEventListener('click', function(){
     var on = document.fullscreenElement || document.webkitFullscreenElement;
     try {
@@ -82,11 +93,52 @@
     } catch(e){}
   });
 
+  // Mise à jour forcée : nouvelle version du service worker, cache vidé, rechargement
+  var majMsg = document.querySelector('#maj-msg');
+  function maj(){
+    if(!navigator.onLine){ majMsg.textContent = 'Pas de réseau : réessaie avec Internet.'; alertMaj('Pas de réseau'); return; }
+    majMsg.textContent = 'Recherche de la mise à jour…'; alertMaj('…');
+    var fini = function(){ location.reload(); };
+    var p = Promise.resolve();
+    if('serviceWorker' in navigator){ p = navigator.serviceWorker.getRegistration().then(function(r){ return r ? r.update().catch(function(){}) : null; }); }
+    p.then(function(){ return window.caches ? caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }) : null; })
+     .then(fini, fini);
+  }
+  function alertMaj(t){ majBtn.querySelector('.lbl').textContent = t; }
+  majBtn.addEventListener('click', maj);
+  document.querySelector('#btn-maj2').addEventListener('click', maj);
+
+  // Fenêtres « Je suis perdu » et convertisseur : s'ouvrent par un lien (#perdu, #change),
+  // se ferment avec ✕ ou le bouton retour du téléphone. Pas de vrai plein écran : la barre Android reste.
+  var ovs = Array.prototype.slice.call(document.querySelectorAll('.ov'));
+  function syncOv(){
+    var id = location.hash.slice(1), any = false;
+    ovs.forEach(function(o){ var on = o.id === id; if(on && o.hidden){ o.hidden = false; o.dispatchEvent(new Event('ov-open')); var b = o.querySelector('.ov-body'); if(b) b.scrollTop = 0; } else if(!on) o.hidden = true; any = any || on; });
+    document.documentElement.classList.toggle('ov-ouvert', any);
+  }
+  ovs.forEach(function(o){ o.querySelector('[data-close]').addEventListener('click', function(){
+    if(history.state && history.state.ov) history.back(); else { history.replaceState(null, '', '#accueil'); syncOv(); }
+  }); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(ovs.some(function(o){ return o.id === id; })){ e.preventDefault(); if(location.hash !== '#' + id){ history.pushState({ov: id}, '', '#' + id); } syncOv(); }
+  });
+  window.addEventListener('popstate', syncOv);
+  window.addEventListener('hashchange', syncOv);
+  document.addEventListener('DOMContentLoaded', function(){
+    // Ouvert directement sur #perdu : on garde une page derrière pour que « retour » ferme la fenêtre
+    var id = location.hash.slice(1);
+    if(ovs.some(function(o){ return o.id === id; })){ history.replaceState(null, '', '#accueil'); history.pushState({ov: id}, '', '#' + id); }
+    syncOv();
+  });
+
   // Installation (Android / ordinateur)
   var deferred = null, ib = document.querySelector('#btn-install');
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; ib.hidden = false; });
   ib.addEventListener('click', function(){ if(!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; ib.hidden = true; }); });
   window.addEventListener('appinstalled', function(){ ib.hidden = true; });
+  if(installee) ib.hidden = true;
 
   // Hors connexion
   if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }

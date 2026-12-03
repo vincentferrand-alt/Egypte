@@ -2,11 +2,10 @@
 // Une copie est gardée sur l'appareil pour que la fiche s'affiche même sans réseau.
 (function(){
   var KEY = 'egypte2026-fiche';
-  var sec = document.querySelector('#perdu');
-  var who = document.querySelector('#perdu-qui'), langs = document.querySelector('#perdu-langues');
-  var card = document.querySelector('#perdu-carte'), msg = document.querySelector('#perdu-msg');
-  var state = { fiche: null, enfant: null, lang: 'ar' };
-  try { var st = JSON.parse(localStorage.getItem(KEY) || 'null'); if(st){ state.fiche = st.fiche; state.enfant = st.enfant; state.lang = st.lang || 'ar'; } } catch(e){}
+    var who = document.querySelector('#perdu-qui'), langs = document.querySelector('#perdu-langues');
+  var card = document.querySelector('#perdu-carte'), msg = document.querySelector('#perdu-msg'), ov = document.querySelector('#perdu');
+  var state = { fiche: null, enfant: null, moi: '', lang: 'ar' };
+  try { var st = JSON.parse(localStorage.getItem(KEY) || 'null'); if(st){ state.fiche = st.fiche; state.enfant = st.enfant; state.moi = st.moi || ''; } } catch(e){}
 
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var tel = function(t){ return '<span class="tel" dir="ltr">' + esc(t) + '</span>'; };
@@ -29,28 +28,33 @@
       urgences: 'الإسعاف: 123 · شرطة السياحة: 126', merci: 'شكرًا جدًا!' }
   };
 
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify({fiche: state.fiche, enfant: state.enfant, moi: state.moi})); } catch(e){} }
+  // L'enfant connecté sur ce téléphone (Aron ou Sienna), retenu même sans réseau
+  function sonId(){ var f = state.fiche, r = null; if(!f || !f.enfants || !state.moi) return null;
+    Object.keys(f.enfants).forEach(function(id){ if((f.enfants[id].email || '').toLowerCase() === state.moi) r = id; }); return r; }
 
   function render(){
     var f = state.fiche;
-    if(!f || !f.enfants){ who.innerHTML = ''; langs.hidden = true; card.innerHTML = '';
-      msg.textContent = 'La fiche s\'affiche après une première connexion dans l\'Espace privé, sur ce téléphone.'; return; }
-    msg.textContent = '';
-    var ids = Object.keys(f.enfants);
-    if(!state.enfant || !f.enfants[state.enfant]) state.enfant = ids[0];
-    who.innerHTML = ids.map(function(id){ var e = f.enfants[id];
-      return '<button type="button" class="big-choice' + (id === state.enfant ? ' on' : '') + '" data-enfant="' + id + '" aria-pressed="' + (id === state.enfant) + '">' + esc(e.prenom) + '</button>'; }).join('');
-    langs.hidden = false;
     langs.querySelectorAll('[data-lang]').forEach(function(b){ var on = b.dataset.lang === state.lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    if(!f || !f.enfants){ who.innerHTML = ''; card.innerHTML = '';
+      msg.textContent = 'La fiche apparaît après une première connexion dans l\'Espace privé, sur ce téléphone.'; return; }
+    msg.textContent = '';
+    var ids = Object.keys(f.enfants), mien = sonId();
+    if(mien) state.enfant = mien;
+    if(!state.enfant || !f.enfants[state.enfant]) state.enfant = ids[0];
+    // Sur le téléphone d'un enfant, pas de choix du prénom : sa fiche s'affiche directement
+    who.innerHTML = mien ? '' : ids.map(function(id){ var e = f.enfants[id];
+      return '<button type="button" class="chip' + (id === state.enfant ? ' on' : '') + '" data-enfant="' + id + '" aria-pressed="' + (id === state.enfant) + '">' + esc(e.prenom) + '</button>'; }).join('');
     var e = f.enfants[state.enfant], t = T[state.lang], p = f.papa || {}, m = f.maman || {}, h = f.hotel || {};
-    var fille = e.genre === 'f';
-    var adresse = state.lang === 'ar' && h.adresse_ar ? h.adresse_ar : h.adresse;
-    var html = '<div class="fiche" dir="' + t.dir + '" lang="' + state.lang + '">' +
+    var ar = state.lang === 'ar', fille = e.genre === 'f';
+    var nomP = function(x){ return x.prenom ? ' (' + esc(ar && x.prenom_ar ? x.prenom_ar : x.prenom) + ')' : ''; };
+    var adresse = ar && h.adresse_ar ? h.adresse_ar : h.adresse;
+    card.innerHTML = '<div class="fiche" dir="' + t.dir + '" lang="' + state.lang + '">' +
       '<h3 class="fiche-titre">' + t.titre(fille) + '</h3>' +
       '<p>' + t.intro(e) + '</p>' +
       '<ul class="fiche-tels">' +
-        (p.tel ? '<li><b>' + t.papa + (p.prenom ? ' (' + esc(state.lang === 'ar' && p.prenom_ar ? p.prenom_ar : p.prenom) + ')' : '') + '</b> ' + tel(p.tel) + '</li>' : '') +
-        (m.tel ? '<li><b>' + t.maman + (m.prenom ? ' (' + esc(state.lang === 'ar' && m.prenom_ar ? m.prenom_ar : m.prenom) + ')' : '') + '</b> ' + tel(m.tel) + '</li>' : '') +
+        (p.tel ? '<li><b>' + t.papa + nomP(p) + '</b> ' + tel(p.tel) + '</li>' : '') +
+        (m.tel ? '<li><b>' + t.maman + nomP(m) + '</b> ' + tel(m.tel) + '</li>' : '') +
       '</ul>' +
       (e.diabete ? '<p class="fiche-sante">' + t.diabete + '</p>' : '') +
       '<p><b>' + t.hotel + t.dp + '</b> ' + esc(h.nom) + (adresse ? '<br>' + esc(adresse) : '') + '</p>' +
@@ -58,25 +62,19 @@
       (h.chambre ? '<p><b>' + t.chambre + t.dp + '</b> ' + tel(h.chambre) + '</p>' : '') +
       '<p class="fiche-urg">' + t.urgences + '</p>' +
       '<p class="fiche-merci">' + t.merci + '</p></div>';
-    card.innerHTML = html;
   }
 
   who.addEventListener('click', function(e){ var b = e.target.closest('[data-enfant]'); if(!b) return; state.enfant = b.dataset.enfant; save(); render(); });
-  langs.addEventListener('click', function(e){ var b = e.target.closest('[data-lang]'); if(!b) return; state.lang = b.dataset.lang; save(); render(); });
-  document.querySelector('#perdu-fs').addEventListener('click', function(){
-    try { var el = sec; (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch(e){}
-  });
+  langs.addEventListener('click', function(e){ var b = e.target.closest('[data-lang]'); if(!b) return; state.lang = b.dataset.lang; render(); ov.querySelector('.ov-body').scrollTop = 0; });
+  // À chaque ouverture : arabe par défaut, c'est la langue des adultes à qui la fiche sera montrée
+  ov.addEventListener('ov-open', function(){ state.lang = 'ar'; render(); });
 
   // Données reçues de l'espace privé
   window.addEventListener('prive-data', function(ev){
     var d = ev.detail || {};
-    if(d.data && d.data.fiche){
-      state.fiche = d.data.fiche;
-      // Un enfant connecté voit directement sa propre fiche
-      var mail = (d.email || '').toLowerCase();
-      Object.keys(state.fiche.enfants || {}).forEach(function(id){ if((state.fiche.enfants[id].email || '').toLowerCase() === mail) state.enfant = id; });
-      save(); render();
-    }
+    state.moi = (d.email || '').toLowerCase();
+    if(d.data && d.data.fiche) state.fiche = d.data.fiche;
+    save(); render();
   });
   render();
 })();

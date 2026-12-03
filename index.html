@@ -28,11 +28,12 @@
     </div>
     <div class="actions">
       <button id="btn-install" class="btn" type="button" hidden>Installer</button>
+      <button id="btn-maj" class="btn ghost" type="button" hidden aria-label="Mettre à jour">⟳ <span class="lbl">Mettre à jour</span></button>
       <button id="btn-fs" class="btn ghost" type="button" aria-label="Plein écran">⛶ <span class="lbl">Plein écran</span></button>
     </div>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <a href="#accueil">Accueil</a><a href="#perdu" class="tab-perdu">🆘 Je suis perdu</a><a href="#frise">Frise</a><a href="#todo">À faire</a><a href="#documents">Documents</a><a href="#valises">Valises</a><a href="#infos">Infos pratiques</a><a href="#prive">Espace privé</a><a href="#app">Application</a>
+    <a href="#accueil">Accueil</a><a href="#perdu" class="tab-perdu">🆘 Je suis perdu</a><a href="#frise">Frise</a><a href="#todo">À faire</a><a href="#documents">Documents</a><a href="#valises">Valises</a><a href="#infos">Infos pratiques</a><a href="#change">Convertisseur</a><a href="#prive">Espace privé</a><a href="#app" id="tab-app">Application</a>
   </nav>
 </header>
 
@@ -41,6 +42,7 @@
 <section id="accueil" class="hero">
   <div class="countdown" id="countdown"><span class="cd-n">–</span><span class="cd-l">jours avant le départ</span></div>
   <a class="sos" href="#perdu"><span class="sos-i" aria-hidden="true">🆘</span><span><b>Je suis perdu</b><small>Aron · Sienna : ta fiche à montrer à un adulte</small></span></a>
+  <a class="conv-btn" href="#change"><b>€ ⇄ £E</b><span>Convertir euros et livres égyptiennes</span></a>
   <h1>Marseille ⇄ Charm el-Cheikh</h1>
   <p class="lede">Du vendredi 25 décembre 2026 au mercredi 6 janvier 2027 · 2 adultes, 2 enfants (10 et 14 ans) · Turkish Airlines via Istanbul · hôtel all inclusive au bord de la mer Rouge.</p>
   <div class="grid4">
@@ -54,19 +56,6 @@
     <article class="item alert"><b>Arrivée à 4h le 26 décembre</b> Chambre prévue à partir de 14h. Demander une arrivée anticipée.</article>
     <article class="item alert"><b>Passeports des enfants</b> Obligatoires au check-in de l'hôtel, sinon l'enregistrement est refusé.</article>
   </div>
-</section>
-
-<!-- PERDU -->
-<section id="perdu">
-  <h2>Je suis perdu</h2>
-  <p class="sub">Choisis ton prénom, puis la langue. Montre l'écran à un adulte : un policier, un serveur, quelqu'un de l'hôtel.</p>
-  <div class="perdu-qui" id="perdu-qui"></div>
-  <div class="perdu-langues" id="perdu-langues" role="group" aria-label="Langue" hidden>
-    <button type="button" class="big-choice" data-lang="ar" lang="ar">عربي</button><button type="button" class="big-choice" data-lang="en" lang="en">English</button><button type="button" class="big-choice" data-lang="fr">Français</button>
-  </div>
-  <div id="perdu-carte"></div>
-  <p class="sub" id="perdu-msg" aria-live="polite"></p>
-  <button class="btn" id="perdu-fs" type="button">⛶ Afficher en grand</button>
 </section>
 
 <!-- FRISE -->
@@ -227,7 +216,7 @@
 <!-- APP -->
 <section id="app">
   <h2>Installer le guide sur le téléphone</h2>
-  <p class="sub">Une fois installé, le guide s'ouvre comme une application, en plein écran, et reste lisible sans connexion.</p>
+  <p class="sub">Une fois installé, le guide s'ouvre comme une application, sans la barre du navigateur, et reste lisible sans connexion.</p>
   <div class="grid2">
     <article class="item info"><h3>iPhone (Safari)</h3><ol><li>Ouvrir ce site dans Safari.</li><li>Toucher le bouton Partager (carré avec une flèche).</li><li>Choisir « Sur l'écran d'accueil », puis « Ajouter ».</li></ol></article>
     <article class="item info"><h3>Android (Chrome)</h3><ol><li>Ouvrir ce site dans Chrome.</li><li>Toucher « Installer » en haut de la page, ou le menu ⋮ puis « Installer l'application ».</li><li>Confirmer.</li></ol></article>
@@ -235,7 +224,29 @@
 </section>
 <p id="noresult" class="noresult" hidden>Aucun résultat. Essayez un autre mot : visa, hôtel, Istanbul, valise…</p>
 </main>
-<footer class="foot">Guide préparé le 3 décembre 2026. Vérifiez les horaires dans l'appli Turkish Airlines la semaine du départ.</footer>
+<!-- JE SUIS PERDU (fenêtre) -->
+<div class="ov" id="perdu" hidden role="dialog" aria-modal="true" aria-label="Je suis perdu">
+  <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button><div class="perdu-qui" id="perdu-qui"></div></div>
+  <div class="ov-body"><div id="perdu-carte"></div><p class="sub" id="perdu-msg" aria-live="polite"></p></div>
+  <nav class="ov-tabs" id="perdu-langues" aria-label="Langue">
+    <button type="button" data-lang="fr" lang="fr">Français</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ar" lang="ar">عربي</button>
+  </nav>
+</div>
+
+<!-- CONVERTISSEUR (fenêtre) -->
+<div class="ov" id="change" hidden role="dialog" aria-modal="true" aria-label="Convertisseur euro livre égyptienne">
+  <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button><b class="ov-title">Euro ⇄ Livre égyptienne</b></div>
+  <div class="ov-body conv">
+    <label class="conv-f"><span>Euros (€)</span><input id="cv-eur" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+    <div class="conv-sw" aria-hidden="true">⇅</div>
+    <label class="conv-f"><span>Livres égyptiennes (EGP, £E)</span><input id="cv-egp" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+    <div class="conv-quick" id="cv-quick"></div>
+    <p class="sub" id="cv-rate"></p>
+    <details class="conv-man"><summary>Changer le taux à la main</summary><label>1 € = <input id="cv-man" type="text" inputmode="decimal" size="6"> EGP</label> <button class="btn ghost" type="button" id="cv-man-ok">Utiliser ce taux</button></details>
+  </div>
+</div>
+
+<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Guide préparé le 3 décembre 2026. Vérifiez les horaires dans l'appli Turkish Airlines la semaine du départ.</footer>
 <script src="app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -243,5 +254,6 @@
 <script src="firebase-config.js"></script>
 <script src="private.js"></script>
 <script src="perdu.js"></script>
+<script src="change.js"></script>
 </body>
 </html>
