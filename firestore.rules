@@ -1,17 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function email() {
-      return request.auth != null && request.auth.token.email_verified == true
-        ? request.auth.token.email : '';
+    function connecte() {
+      return request.auth != null && request.auth.token.email_verified == true;
     }
     // Parents : lecture et modification
     function parent() {
-      return email() in ['vincent.ferrand@gmail.com', 'myriamferrand13@gmail.com'];
+      return connecte() && request.auth.token.email in ['vincent.ferrand@gmail.com', 'myriamferrand13@gmail.com'];
     }
     // Enfants : lecture seule
     function enfant() {
-      return email() in ['ferrand.aron@gmail.com', 'ferrandsienna@gmail.com'];
+      return connecte() && request.auth.token.email in ['ferrand.aron@gmail.com', 'ferrandsienna@gmail.com'];
     }
     match /voyage/{doc} {
       allow read: if parent() || enfant();
