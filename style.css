@@ -128,9 +128,13 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 .sos small{opacity:.92;font-size:.9rem}
 .sos:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 .tabs a.tab-perdu{color:#c62828}
-.conv-btn{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;text-decoration:none;border:2px solid var(--sea);color:var(--sea);background:var(--card);border-radius:14px;padding:10px 16px;margin:0 0 6px}
-.conv-btn b{font-size:1.15rem}
-.conv-btn span{color:var(--muted);font-size:.92rem}
+.conv-btn{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--sea);color:#fff;border-radius:14px;padding:14px 16px;margin:0 0 6px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.conv-btn .conv-i{font-size:2rem;line-height:1}
+.conv-btn b{display:block;font-size:1.25rem}
+.conv-btn small{opacity:.92;font-size:.9rem}
+.sos-parent{background:#8e1b1b}
+.sos[hidden],.tabs a[hidden]{display:none}
+.fiche-enfant{font-size:1.3rem}
 /* Fenêtres (Je suis perdu, convertisseur) : couvrent l'écran sans passer en vrai plein écran */
 html.ov-ouvert,html.ov-ouvert body{overflow:hidden}
 .ov{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}

@@ -33,7 +33,7 @@
     </div>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <a href="#accueil">Accueil</a><a href="#perdu" class="tab-perdu">🆘 Je suis perdu</a><a href="#frise">Frise</a><a href="#todo">À faire</a><a href="#documents">Documents</a><a href="#valises">Valises</a><a href="#infos">Infos pratiques</a><a href="#change">Convertisseur</a><a href="#prive">Espace privé</a><a href="#app" id="tab-app">Application</a>
+    <a href="#accueil">Accueil</a><a href="#perdu" class="tab-perdu">🆘 Je suis perdu</a><a href="#cherche" class="tab-perdu" id="tab-cherche" hidden>🔎 Je cherche</a><a href="#frise">Frise</a><a href="#todo">À faire</a><a href="#documents">Documents</a><a href="#valises">Valises</a><a href="#infos">Infos pratiques</a><a href="#change">Convertisseur</a><a href="#prive">Espace privé</a><a href="#app" id="tab-app">Application</a>
   </nav>
 </header>
 
@@ -42,7 +42,8 @@
 <section id="accueil" class="hero">
   <div class="countdown" id="countdown"><span class="cd-n">–</span><span class="cd-l">jours avant le départ</span></div>
   <a class="sos" href="#perdu"><span class="sos-i" aria-hidden="true">🆘</span><span><b>Je suis perdu</b><small>Aron · Sienna : ta fiche à montrer à un adulte</small></span></a>
-  <a class="conv-btn" href="#change"><b>€ ⇄ £E</b><span>Convertir euros et livres égyptiennes</span></a>
+  <a class="sos sos-parent" href="#cherche" id="sos-parent" hidden><span class="sos-i" aria-hidden="true">🔎</span><span><b>Je cherche mes enfants</b><small>Pour papa et maman : fiche à montrer, en 3 langues</small></span></a>
+  <a class="conv-btn" href="#change"><span class="conv-i" aria-hidden="true">💱</span><span><b>Convertir € ⇄ £E</b><small>Euros et livres égyptiennes, taux du jour</small></span></a>
   <h1>Marseille ⇄ Charm el-Cheikh</h1>
   <p class="lede">Du vendredi 25 décembre 2026 au mercredi 6 janvier 2027 · 2 adultes, 2 enfants (10 et 14 ans) · Turkish Airlines via Istanbul · hôtel all inclusive au bord de la mer Rouge.</p>
   <div class="grid4">
@@ -233,6 +234,15 @@
   </nav>
 </div>
 
+<!-- JE CHERCHE MES ENFANTS (fenêtre, parents) -->
+<div class="ov" id="cherche" hidden role="dialog" aria-modal="true" aria-label="Je cherche mes enfants">
+  <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button><div class="perdu-qui" id="cherche-qui"></div></div>
+  <div class="ov-body"><div id="cherche-carte"></div><p class="sub" id="cherche-msg" aria-live="polite"></p></div>
+  <nav class="ov-tabs" id="cherche-langues" aria-label="Langue">
+    <button type="button" data-lang="fr" lang="fr">Français</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ar" lang="ar">عربي</button>
+  </nav>
+</div>
+
 <!-- CONVERTISSEUR (fenêtre) -->
 <div class="ov" id="change" hidden role="dialog" aria-modal="true" aria-label="Convertisseur euro livre égyptienne">
   <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button><b class="ov-title">Euro ⇄ Livre égyptienne</b></div>
@@ -246,7 +256,7 @@
   </div>
 </div>
 
-<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Guide préparé le 3 décembre 2026. Vérifiez les horaires dans l'appli Turkish Airlines la semaine du départ.</footer>
+<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 10 · Guide préparé le 3 décembre 2026. Vérifiez les horaires dans l'appli Turkish Airlines la semaine du départ.</footer>
 <script src="app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -255,5 +265,6 @@
 <script src="private.js"></script>
 <script src="perdu.js"></script>
 <script src="change.js"></script>
+<script src="cherche.js"></script>
 </body>
 </html>

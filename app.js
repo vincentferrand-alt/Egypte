@@ -82,8 +82,9 @@
   var fs = document.querySelector('#btn-fs'), majBtn = document.querySelector('#btn-maj');
   var de = document.documentElement;
   function fsLabel(){ var on = document.fullscreenElement || document.webkitFullscreenElement; fs.querySelector('.lbl').textContent = on ? 'Quitter le plein écran' : 'Plein écran'; fs.setAttribute('aria-label', on ? 'Quitter le plein écran' : 'Plein écran'); }
-  if(installee || !(de.requestFullscreen || de.webkitRequestFullscreen)){ fs.hidden = true; }
-  if(installee){ majBtn.hidden = false; }
+  // Sur téléphone ou tablette (écran tactile), on garde la barre Android : pas de bouton plein écran, mais « Mettre à jour »
+  var tactile = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  if(installee || tactile || !(de.requestFullscreen || de.webkitRequestFullscreen)){ fs.hidden = true; majBtn.hidden = false; }
   document.addEventListener('fullscreenchange', fsLabel); document.addEventListener('webkitfullscreenchange', fsLabel);
   fs.addEventListener('click', function(){
     var on = document.fullscreenElement || document.webkitFullscreenElement;
