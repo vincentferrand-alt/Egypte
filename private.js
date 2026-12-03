@@ -14,6 +14,8 @@
   try { db.enablePersistence({synchronizeTabs:true}).catch(function(){}); } catch(e){}
   var ref = db.collection('voyage').doc('prive');
 
+  var PARENTS = ['vincent.ferrand@gmail.com', 'myriamferrand13@gmail.com'];
+  var editable = false;
   var FIELDS = [
     ['Réservations', [['vol_code','Code de réservation Turkish Airlines'],['vol_billets','Numéros de billets'],['vol_sieges','Sièges'],['hotel_conf','N° de confirmation de l\'hôtel'],['hotel_lien','Lien de gestion de la réservation hôtel']]],
     ['Contacts', [['hotel_tel','Téléphone de l\'hôtel'],['hotel_mail','E-mail de l\'hôtel'],['transfert','Transfert aéroport (contact, heure)'],['assurance','Assurance : contrat et numéro d\'assistance'],['urgence','Contacts d\'urgence en France']]],
@@ -28,10 +30,11 @@
       g[1].forEach(function(f){
         var v = data[f[0]] || '';
         h += '<div class="item info pv"><label for="pv-' + f[0] + '"><b>' + f[1] + '</b></label>' +
-             '<textarea id="pv-' + f[0] + '" data-f="' + f[0] + '" rows="' + (v.split('\n').length > 2 ? 4 : 2) + '">' + esc(v) + '</textarea></div>';
+             '<textarea id="pv-' + f[0] + '" data-f="' + f[0] + '" rows="' + (v.split('\n').length > 2 ? 4 : 2) + '"' + (editable ? '' : ' readonly') + '>' + esc(v) + '</textarea></div>';
       });
       h += '</div>';
     });
+    if(!editable){ box.innerHTML = h + '<p class="sub">Lecture seule.</p>'; return; }
     h += '<div class="pv-actions"><button class="btn" id="pv-save" type="button">Enregistrer</button><span id="pv-msg" class="sub" aria-live="polite"></span></div>';
     h += '<details class="pv-import"><summary>Importer des données (JSON)</summary><textarea id="pv-json" rows="5" placeholder=\'{"vol_code":"…"}\'></textarea><button class="btn ghost" id="pv-import" type="button">Importer</button></details>';
     box.innerHTML = h;
@@ -58,6 +61,7 @@
   auth.onAuthStateChanged(function(u){
     if(unsub){ unsub(); unsub = null; }
     if(!u){ status.textContent = 'Connectez-vous avec un compte Google autorisé pour voir les codes et numéros.'; btnIn.hidden = false; btnOut.hidden = true; box.innerHTML = ''; return; }
+    editable = PARENTS.indexOf((u.email || '').toLowerCase()) >= 0;
     status.textContent = 'Connecté : ' + u.email; btnIn.hidden = true; btnOut.hidden = false;
     var first = true;
     unsub = ref.onSnapshot(function(s){

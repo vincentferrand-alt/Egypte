@@ -1,14 +1,21 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Seuls ces deux comptes Google peuvent lire et écrire. Tout le reste est refusé.
-    function autorise() {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email in ['vincent.ferrand@gmail.com', 'myriamferrand13@gmail.com'];
+    function email() {
+      return request.auth != null && request.auth.token.email_verified == true
+        ? request.auth.token.email : '';
+    }
+    // Parents : lecture et modification
+    function parent() {
+      return email() in ['vincent.ferrand@gmail.com', 'myriamferrand13@gmail.com'];
+    }
+    // Enfants : lecture seule
+    function enfant() {
+      return email() in ['ferrand.aron@gmail.com', 'ferrandsienna@gmail.com'];
     }
     match /voyage/{doc} {
-      allow read, write: if autorise();
+      allow read: if parent() || enfant();
+      allow write: if parent();
     }
     match /{document=**} {
       allow read, write: if false;
