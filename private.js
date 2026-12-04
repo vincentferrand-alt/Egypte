@@ -37,8 +37,10 @@
     if(!editable){ box.innerHTML = h + '<p class="sub">Lecture seule.</p>'; return; }
     h += '<div class="pv-actions"><button class="btn" id="pv-save" type="button">Enregistrer</button><span id="pv-msg" class="sub" aria-live="polite"></span></div>';
     h += '<details class="pv-import"><summary>Importer des données (JSON)</summary><textarea id="pv-json" rows="5" placeholder=\'{"vol_code":"…"}\'></textarea><button class="btn ghost" id="pv-import" type="button">Importer</button></details>';
+    h += ficheForm(data.fiche);
     box.innerHTML = h;
     box.querySelector('#pv-save').addEventListener('click', save);
+    box.querySelector('#fi-save').addEventListener('click', function(){ saveFiche(data.fiche); });
     box.querySelector('#pv-import').addEventListener('click', function(){
       var msg = box.querySelector('#pv-msg');
       try { var obj = JSON.parse(box.querySelector('#pv-json').value); }
@@ -57,6 +59,64 @@
     msg.textContent = e && e.code === 'permission-denied' ? 'Ce compte n\'est pas autorisé.' : 'Erreur : ' + (e && e.message || e);
   }
 
+
+  // ---- Fiches « Je suis perdu » / « Je cherche » : formulaire simple pour les parents ----
+  var DEF = { papa: {prenom:'Vincent', prenom_ar:'فانسان', tel:''}, maman: {prenom:'Myriam', prenom_ar:'مريم', tel:''},
+    hotel: {nom:'Sunrise Diamond Beach Resort', adresse:'1 Ritz Carlton Road, Off El Fanar St., Om El Sid, Sharm El Sheikh, Egypt', adresse_ar:'صن رايز دايموند بيتش ريزورت، ١ طريق ريتز كارلتون، شارع الفنار، أم السيد، شرم الشيخ', tel:'', chambre:''},
+    enfants: { aron: {prenom:'Aron', prenom_ar:'آرون', nom:'', nom_ar:'', age:14, genre:'m', diabete:false, email:'ferrand.aron@gmail.com'},
+               sienna: {prenom:'Sienna', prenom_ar:'سيينا', nom:'', nom_ar:'', age:10, genre:'f', diabete:false, email:'ferrandsienna@gmail.com'} } };
+  function fusion(a, b){ var o = JSON.parse(JSON.stringify(a)); if(b) Object.keys(b).forEach(function(k){ o[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && o[k] && typeof o[k] === 'object') ? fusion(o[k], b[k]) : b[k]; }); return o; }
+  function ficheForm(cur){
+    var f = fusion(DEF, cur), champ = function(path, label, val, type){
+      return '<label class="fi"><span>' + label + '</span><input data-fi="' + path + '" type="' + (type || 'text') + '" value="' + esc(val) + '"' + (type === 'tel' ? ' inputmode="tel"' : '') + '></label>'; };
+    var h = '<details class="pv-import fi-box"' + (cur ? '' : ' open') + '><summary>Fiches « Je suis perdu » et « Je cherche » : téléphones, hôtel, chambre</summary>';
+    h += '<div class="fi-grid">' + champ('papa.prenom','Prénom du papa',f.papa.prenom) + champ('papa.tel','Téléphone du papa',f.papa.tel,'tel') +
+      champ('maman.prenom','Prénom de la maman',f.maman.prenom) + champ('maman.tel','Téléphone de la maman',f.maman.tel,'tel') +
+      champ('hotel.nom','Hôtel',f.hotel.nom) + champ('hotel.tel','Téléphone de l\'hôtel',f.hotel.tel,'tel') +
+      champ('hotel.adresse','Adresse de l\'hôtel',f.hotel.adresse) + champ('hotel.chambre','Numéro de chambre',f.hotel.chambre) + '</div>';
+    Object.keys(f.enfants).forEach(function(id){ var e = f.enfants[id];
+      h += '<div class="fi-grid fi-enf"><b>' + esc(e.prenom || id) + '</b>' + champ('enfants.' + id + '.prenom','Prénom',e.prenom) + champ('enfants.' + id + '.nom','Nom de famille',e.nom) +
+        champ('enfants.' + id + '.age','Âge',e.age,'number') +
+        '<label class="fi fi-chk"><input data-fi="enfants.' + id + '.diabete" type="checkbox"' + (e.diabete ? ' checked' : '') + '> <span>Diabétique</span></label></div>'; });
+    h += '<div class="pv-actions"><button class="btn" id="fi-save" type="button">Enregistrer les fiches</button><span id="fi-msg" class="sub" aria-live="polite"></span></div></details>';
+    return h;
+  }
+  function saveFiche(cur){
+    var f = fusion(DEF, cur), msg = box.querySelector('#fi-msg');
+    box.querySelectorAll('[data-fi]').forEach(function(i){
+      var k = i.dataset.fi.split('.'), o = f; for(var n = 0; n < k.length - 1; n++) o = o[k[n]];
+      var last = k[k.length - 1];
+      o[last] = i.type === 'checkbox' ? i.checked : i.type === 'number' ? (parseInt(i.value, 10) || '') : i.value.trim();
+    });
+    msg.textContent = 'Enregistrement…';
+    ref.set({fiche: f}, {merge: true}).then(function(){ msg.textContent = 'Fiches enregistrées.'; }).catch(err);
+  }
+
+  // ---- Dépenses (documents voyage/dep-*) ----
+  var depBox = document.querySelector('#prive-dep'), depListe = document.querySelector('#dep-liste'), depTot = document.querySelector('#dep-tot'), depAdd = document.querySelector('#dep-add');
+  var deps = {};
+  function tauxEur(dev){ var t = {}; try { t = JSON.parse(localStorage.getItem('egypte2026-taux') || '{}') || {}; } catch(e){}
+    if(dev === 'EUR') return 1; if(dev === 'USD') return 1 / (t.usd || 1.16); return 1 / (t.taux || 56); }
+  var eur = function(n){ return n.toLocaleString('fr-FR', {style:'currency', currency:'EUR'}); };
+  function renderDeps(){
+    var ids = Object.keys(deps).sort(function(a, b){ return b < a ? -1 : 1; }), tot = 0, par = {};
+    ids.forEach(function(id){ var d = deps[id], v = (Number(d.montant) || 0) * tauxEur(d.devise); tot += v; par[d.qui || '?'] = (par[d.qui || '?'] || 0) + v; });
+    depTot.innerHTML = '<b>Total : ' + eur(tot) + '</b>' + Object.keys(par).map(function(q){ return ' <span class="sub">· ' + esc(q) + ' ' + eur(par[q]) + '</span>'; }).join('');
+    depListe.innerHTML = ids.length ? '<ul class="dep-l">' + ids.map(function(id){ var d = deps[id];
+      return '<li><span>' + esc(d.libelle) + '<small> · ' + esc(d.qui || '') + ' · ' + new Date(d.date).toLocaleDateString('fr-FR', {day:'numeric', month:'short'}) + '</small></span><span class="dep-m">' +
+        Number(d.montant).toLocaleString('fr-FR') + ' ' + esc(d.devise) + (d.devise !== 'EUR' ? '<small> ≈ ' + eur(d.montant * tauxEur(d.devise)) + '</small>' : '') + '</span>' +
+        (editable ? '<button class="del" type="button" data-dep="' + id + '" aria-label="Supprimer">✕</button>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="sub">Aucune dépense.</p>';
+  }
+  depListe.addEventListener('click', function(e){ var b = e.target.closest('[data-dep]'); if(!b) return;
+    if(b.dataset.confirm !== '1'){ b.dataset.confirm = '1'; b.textContent = 'Sûr ?'; setTimeout(function(){ b.dataset.confirm = ''; b.textContent = '✕'; }, 4000); return; }
+    db.collection('voyage').doc(b.dataset.dep).delete(); });
+  depAdd.addEventListener('submit', function(e){ e.preventDefault();
+    var m = parseFloat(String(document.querySelector('#dep-mt').value).replace(/\s/g, '').replace(',', '.')), msg = document.querySelector('#dep-msg');
+    if(!(m > 0)){ msg.textContent = 'Montant invalide.'; return; }
+    var u = auth.currentUser, qui = u && u.email === PARENTS[1] ? 'Myriam' : 'Vincent';
+    db.collection('voyage').doc('dep-' + Date.now()).set({libelle: document.querySelector('#dep-lib').value.trim(), montant: m, devise: document.querySelector('#dep-dev').value, qui: qui, date: new Date().toISOString()})
+      .then(function(){ msg.textContent = 'Ajouté.'; depAdd.reset(); }).catch(function(e){ msg.textContent = 'Erreur : ' + e.message; });
+  });
 
   // ---- Galerie de photos (une photo par document voyage/photo-*, image réduite en JPEG) ----
   var phBox = document.querySelector('#prive-photos'), phGrid = document.querySelector('#ph-grid');
@@ -111,12 +171,12 @@
     });
   });
   function startPhotos(){
-    phBox.hidden = false; phAdd.hidden = !editable;
+    phBox.hidden = false; phAdd.hidden = !editable; depBox.hidden = !editable; depAdd.hidden = !editable;
     unsubPh = db.collection('voyage').onSnapshot(function(qs){
-      photos = {}; qs.forEach(function(d){ if(d.id.indexOf('photo-') === 0) photos[d.id] = d.data(); }); renderPhotos();
-    }, function(){ phBox.hidden = true; });
+      photos = {}; deps = {}; qs.forEach(function(d){ if(d.id.indexOf('photo-') === 0) photos[d.id] = d.data(); else if(d.id.indexOf('dep-') === 0) deps[d.id] = d.data(); }); renderPhotos(); renderDeps();
+    }, function(){ phBox.hidden = true; depBox.hidden = true; });
   }
-  function stopPhotos(){ if(unsubPh){ unsubPh(); unsubPh = null; } phBox.hidden = true; phGrid.innerHTML = ''; photos = {}; }
+  function stopPhotos(){ if(unsubPh){ unsubPh(); unsubPh = null; } phBox.hidden = true; phGrid.innerHTML = ''; photos = {}; depBox.hidden = true; deps = {}; }
 
   var unsub = null;
   auth.onAuthStateChanged(function(u){

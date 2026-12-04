@@ -169,3 +169,46 @@ html.ov-ouvert,html.ov-ouvert body{overflow:hidden}
 .conv-quick{display:flex;flex-wrap:wrap;gap:8px}
 .conv-man input{font:inherit;width:6em;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
 .foot .btn{margin-bottom:8px}
+/* Rappels */
+.rappels{display:grid;gap:8px;margin:0 0 6px}
+.rappel{border-left:4px solid var(--sand);background:var(--sand-soft);border-color:transparent;border-left-color:var(--sand);display:grid;gap:2px}
+.rappel .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);font-weight:700}
+.rappel.bientot{background:var(--card);border-color:var(--line);border-left-color:var(--sand)}
+.rappel span:last-child{color:var(--muted);font-size:.9rem}
+.sos-hypo{background:#b26a00}
+.fiche-hypo{border-color:#b26a00}
+/* Activités */
+.days{display:grid;gap:8px}
+.day{display:grid;gap:2px}
+.day .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sea);font-weight:700}
+.day p{margin:0;color:var(--muted);font-size:.92rem}
+.day .emp{color:var(--fg);font-size:.88rem}
+/* Lexique */
+.lx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:6px}
+.lx{font:inherit;text-align:left;display:grid;gap:2px;cursor:pointer;color:var(--fg)}
+.lx:active{background:var(--sea-soft)}
+.lx-fr{font-size:.85rem;color:var(--muted)}
+.lx-ar{font-size:1.4rem;font-weight:700;text-align:right}
+.lx-ph{font-size:.9rem;color:var(--sea);font-weight:600}
+/* Pourboires */
+.pb-m{color:var(--fg)}
+.pb-e{font-size:.85rem}
+/* Formulaire des fiches */
+.fi-box summary{font-weight:700}
+.fi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0}
+.fi-enf{border-top:1px dashed var(--line);padding-top:8px}
+.fi-enf>b{grid-column:1/-1}
+.fi{display:grid;gap:2px;font-size:.85rem;color:var(--muted)}
+.fi input{font:inherit;font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.fi-chk{display:flex;align-items:center;gap:6px;color:var(--fg)}
+.fi-chk input{width:20px;height:20px}
+/* Dépenses */
+#prive-dep input,#prive-dep select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.dep-tot{margin:6px 0}
+.dep-l{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.dep-l li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.dep-l li>span:first-child{flex:1;min-width:0}
+.dep-l small{color:var(--muted)}
+.dep-m{font-weight:700;text-align:right}
+.dep-m small{display:block;font-weight:400}
+.dep-l .del{font:inherit;border:0;background:transparent;color:var(--warn);cursor:pointer;padding:4px 6px}

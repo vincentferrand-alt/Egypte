@@ -33,7 +33,7 @@
     </div>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <a href="#accueil">Accueil</a><a href="#perdu" class="tab-perdu">🆘 Je suis perdu</a><a href="#cherche" class="tab-perdu" id="tab-cherche" hidden>🔎 Je cherche</a><a href="#frise">Frise</a><a href="#todo">À faire</a><a href="#documents">Documents</a><a href="#valises">Valises</a><a href="#infos">Infos pratiques</a><a href="#change">Convertisseur</a><a href="#prive">Espace privé</a><a href="#app" id="tab-app">Application</a>
+    <a href="#accueil">Accueil</a><a href="#perdu" class="tab-perdu">🆘 Je suis perdu</a><a href="#cherche" class="tab-perdu" id="tab-cherche" hidden>🔎 Je cherche</a><a href="#frise">Frise</a><a href="#todo">À faire</a><a href="#documents">Documents</a><a href="#valises">Valises</a><a href="#activites">Activités</a><a href="#lexique">Lexique</a><a href="#pourboires">Pourboires</a><a href="#sante">Diabète</a><a href="#infos">Infos pratiques</a><a href="#change">Convertisseur</a><a href="#prive">Espace privé</a><a href="#app" id="tab-app">Application</a>
   </nav>
 </header>
 
@@ -43,7 +43,9 @@
   <div class="countdown" id="countdown"><span class="cd-n">–</span><span class="cd-l">jours avant le départ</span></div>
   <a class="sos" href="#perdu"><span class="sos-i" aria-hidden="true">🆘</span><span><b>Je suis perdu</b><small>Aron · Sienna : ta fiche à montrer à un adulte</small></span></a>
   <a class="sos sos-parent" href="#cherche" id="sos-parent" hidden><span class="sos-i" aria-hidden="true">🔎</span><span><b>Je cherche mes enfants</b><small>Pour papa et maman : fiche à montrer, en 3 langues</small></span></a>
+  <a class="sos sos-hypo" href="#hypo" id="sos-hypo" hidden><span class="sos-i" aria-hidden="true">🍬</span><span><b>Besoin de sucre</b><small>Carte hypo à montrer, en 3 langues</small></span></a>
   <a class="conv-btn" href="#change"><span class="conv-i" aria-hidden="true">💱</span><span><b>Convertir € ⇄ £E</b><small>Euros et livres égyptiennes, taux du jour</small></span></a>
+  <div class="rappels" id="rappels" aria-live="polite"></div>
   <h1>Marseille ⇄ Charm el-Cheikh</h1>
   <p class="lede">Du vendredi 25 décembre 2026 au mercredi 6 janvier 2027 · 2 adultes, 2 enfants (10 et 14 ans) · Turkish Airlines via Istanbul · hôtel all inclusive au bord de la mer Rouge.</p>
   <div class="grid4">
@@ -191,12 +193,74 @@
   <p class="src">Sources : <a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/egypte/conseils-aux-voyageurs-entree-sejour" target="_blank" rel="noopener">France Diplomatie</a> (mise à jour du 21/09/2026), <a href="https://www.turkishairlines.com/en-ua/any-questions/transfer-transit-passengers/" target="_blank" rel="noopener">Turkish Airlines</a>, <a href="https://www.marseille-airport.com/flights-and-destinations/air-travel/airlines-list" target="_blank" rel="noopener">aéroport Marseille-Provence</a>.</p>
 </section>
 
+<!-- ACTIVITES -->
+<section id="activites">
+  <h2>Activités jour par jour</h2>
+  <p class="sub">Suggestions à adapter. Réserver par l'hôtel ou une agence reconnue, et vérifier l'âge minimum de chaque activité.</p>
+  <div class="days">
+    <article class="item day"><span class="k">Sam. 26 déc.</span><b>Arrivée et repos</b><p>Arrivée vers 5h, sieste, piscine. Pas d'activité ce jour-là.</p></article>
+    <article class="item day"><span class="k">Dim. 27 déc.</span><b>Plage et récif de l'hôtel</b><p>Premier masque-tuba depuis la plage.</p><p class="emp">À emporter : crème solaire, t-shirt anti-UV, chaussures d'eau, sucre pour Sienna.</p></article>
+    <article class="item day"><span class="k">Lun. 28 déc.</span><b>Ras Mohammed en bateau</b><p>Parc national, la plus belle sortie snorkeling. Journée entière, départ vers 8h, retour vers 16h.</p><p class="emp">À emporter : serviettes, coupe-vent (vent sur le bateau), pochette froide pour l'insuline, copies des passeports, petits billets pour l'équipage.</p></article>
+    <article class="item day"><span class="k">Mar. 29 déc.</span><b>Journée à l'hôtel</b><p>Récupérer après la grosse sortie en mer.</p></article>
+    <article class="item day"><span class="k">Mer. 30 déc.</span><b>Désert au coucher du soleil</b><p>Quad ou buggy, puis dîner bédouin. Le quad seul est souvent réservé aux 16 ans et plus : Aron et Sienna en passager ou en buggy avec un parent.</p><p class="emp">À emporter : foulard et lunettes contre le sable, pull (il fait frais le soir).</p></article>
+    <article class="item day"><span class="k">Jeu. 31 déc.</span><b>Réveillon</b><p>Repos dans la journée. Dîner de gala obligatoire à l'hôtel le soir.</p></article>
+    <article class="item day"><span class="k">Ven. 1er janv.</span><b>Journée libre</b><p>Piscine, plage, jeux.</p></article>
+    <article class="item day"><span class="k">Sam. 2 janv.</span><b>Soirée à Naama Bay ou au Vieux Marché</b><p>Balade, boutiques, souvenirs. Négocier les prix.</p><p class="emp">À emporter : petites coupures en livres.</p></article>
+    <article class="item day"><span class="k">Dim. 3 janv.</span><b>Bateau vers Tiran ou White Island</b><p>Snorkeling. Pour ceux qui ne veulent pas nager : bateau à fond de verre ou semi-sous-marin.</p></article>
+    <article class="item day"><span class="k">Lun. 4 janv.</span><b>Journée libre</b><p>Dernières courses. Confirmer le transfert du 6 janvier à 01:45.</p></article>
+    <article class="item day"><span class="k">Mar. 5 janv.</span><b>Départ de la chambre à midi</b><p>Enregistrement en ligne du retour à 04:55. Nuit du 5 au 6 à régler avec l'hôtel.</p></article>
+  </div>
+</section>
+
+<!-- LEXIQUE -->
+<section id="lexique">
+  <h2>Petit lexique arabe égyptien</h2>
+  <p class="sub">Touche une phrase pour l'entendre. <span id="lx-voix"></span></p>
+  <div id="lx-liste"></div>
+</section>
+
+<!-- POURBOIRES -->
+<section id="pourboires">
+  <h2>Pourboires (bakchich)</h2>
+  <p class="sub">Montants indicatifs, en livres égyptiennes. Prévoir beaucoup de petits billets de 10, 20 et 50. Les pièces en euros ne sont pas acceptées.</p>
+  <div class="grid2" id="pb-liste"></div>
+</section>
+
+<!-- SANTE -->
+<section id="sante">
+  <h2>Voyager avec un diabète</h2>
+  <p class="sub">Repères pratiques pour Sienna. À valider avec son diabétologue avant le départ.</p>
+  <a class="sos sos-hypo" href="#hypo"><span class="sos-i" aria-hidden="true">🍬</span><span><b>Carte « Besoin de sucre »</b><small>À montrer en cas d'hypo, en 3 langues</small></span></a>
+  <div class="grid2">
+    <article class="item info"><h3>Avant de partir</h3><ol><li>Rendez-vous chez le diabétologue : ordonnance et certificat médical en anglais (insuline, stylos, aiguilles, capteur, glucagon).</li><li>Emporter le double du matériel.</li><li>Répartir le matériel entre les bagages cabine des deux parents. Jamais en soute : froid et risque de perte.</li></ol></article>
+    <article class="item info"><h3>À l'aéroport</h3><ol><li>Montrer le certificat au contrôle de sécurité.</li><li>Capteur et pompe : suivre la consigne du fabricant (souvent pas de scanner corporel ni de rayons X), demander une palpation.</li><li>Garder du sucre et une boisson sucrée à portée de main pendant les vols de nuit.</li></ol></article>
+    <article class="item info"><h3>Décalage horaire</h3><p>L'Égypte a 1 h d'avance sur la France en hiver. Voir avec le diabétologue comment décaler l'insuline lente le jour du voyage aller et retour.</p></article>
+    <article class="item info"><h3>Chaleur</h3><p>L'insuline en cours d'utilisation craint plus de 30 °C. Garder la réserve au réfrigérateur de la chambre, jamais au contact d'un pain de glace. Pour la plage et les sorties : pochette rafraîchissante. Ne pas laisser lecteur et insuline au soleil.</p></article>
+    <article class="item info"><h3>Baignade et sport</h3><p>Nager et faire du snorkeling font baisser la glycémie. Contrôler plus souvent, prévoir une collation et toujours avoir du sucre rapide dans le sac de plage. Prévenir le moniteur ou l'équipage du bateau.</p></article>
+    <article class="item info"><h3>Repas en all inclusive</h3><p>Desserts, jus et sauces cachent beaucoup de sucre. Demander les boissons « light » quand il faut, et des boissons sucrées normales en cas d'hypo. Les pâtisseries orientales sont très sucrées.</p></article>
+    <article class="item info"><h3>Toujours dans le sac</h3><p>Sucre rapide (morceaux de sucre, jus, gel), collation, lecteur ou téléphone du capteur, insuline dans sa pochette, glucagon, copie de l'ordonnance.</p></article>
+    <article class="item info"><h3>En cas de problème</h3><p>Ambulance : 123. Demander l'hôpital le plus proche à la réception de l'hôtel. Appeler l'assistance de l'assurance voyage.</p></article>
+  </div>
+</section>
+
 <!-- PRIVE -->
 <section id="prive">
   <h2>Espace privé</h2>
   <p class="sub" id="prive-statut">Chargement…</p>
   <div class="pv-auth"><button id="btn-login" class="btn" type="button" hidden>Se connecter avec Google</button><button id="btn-logout" class="btn ghost" type="button" hidden>Se déconnecter</button></div>
   <div id="prive-contenu"></div>
+  <div id="prive-dep" hidden>
+    <h3>Dépenses</h3>
+    <p class="sub">Partagées entre les parents, converties en euros au taux du convertisseur.</p>
+    <div class="dep-tot" id="dep-tot"></div>
+    <form class="pv-add" id="dep-add" hidden>
+      <label for="dep-lib" class="sr">Quoi</label><input id="dep-lib" type="text" placeholder="Ex. : excursion Ras Mohammed" required>
+      <label for="dep-mt" class="sr">Montant</label><input id="dep-mt" type="text" inputmode="decimal" placeholder="Montant" required size="8">
+      <label for="dep-dev" class="sr">Devise</label><select id="dep-dev"><option value="EGP">EGP</option><option value="EUR">€</option><option value="USD">USD</option></select>
+      <button class="btn" type="submit">Ajouter</button><span id="dep-msg" class="sub" aria-live="polite"></span>
+    </form>
+    <div id="dep-liste"></div>
+  </div>
   <div id="prive-photos" hidden>
     <h3>Photos des papiers</h3>
     <p class="sub">Copies de secours, à montrer en cas de besoin. Les originaux restent obligatoires.</p>
@@ -243,6 +307,15 @@
   </nav>
 </div>
 
+<!-- CARTE HYPO (fenêtre) -->
+<div class="ov" id="hypo" hidden role="dialog" aria-modal="true" aria-label="Besoin de sucre">
+  <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button></div>
+  <div class="ov-body"><div id="hypo-carte"></div></div>
+  <nav class="ov-tabs" id="hypo-langues" aria-label="Langue">
+    <button type="button" data-lang="fr" lang="fr">Français</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ar" lang="ar">عربي</button>
+  </nav>
+</div>
+
 <!-- CONVERTISSEUR (fenêtre) -->
 <div class="ov" id="change" hidden role="dialog" aria-modal="true" aria-label="Convertisseur euro livre égyptienne">
   <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button><b class="ov-title">Euro ⇄ Livre égyptienne</b></div>
@@ -256,7 +329,7 @@
   </div>
 </div>
 
-<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 11 · Guide préparé le 3 décembre 2026. Vérifiez les horaires dans l'appli Turkish Airlines la semaine du départ.</footer>
+<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 12 · Guide préparé le 3 décembre 2026. Vérifiez les horaires dans l'appli Turkish Airlines la semaine du départ.</footer>
 <script src="app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -266,5 +339,6 @@
 <script src="perdu.js"></script>
 <script src="change.js"></script>
 <script src="cherche.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>

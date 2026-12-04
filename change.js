@@ -32,7 +32,7 @@
 
   document.querySelector('#cv-man-ok').addEventListener('click', function(){
     var n = num(man.value); if(!n || n <= 0) return;
-    t = { taux: n, date: new Date().toLocaleDateString('fr-FR'), source: 'saisi à la main' };
+    t = { taux: n, usd: t.usd, date: new Date().toLocaleDateString('fr-FR'), source: 'saisi à la main' };
     try { localStorage.setItem(KEY, JSON.stringify(t)); } catch(e){}
     refresh();
   });
@@ -42,7 +42,7 @@
     fetch('https://open.er-api.com/v6/latest/EUR').then(function(r){ return r.json(); }).then(function(d){
       var n = d && d.rates && d.rates.EGP; if(!n) return;
       if(t.source === 'saisi à la main' && t.date === new Date().toLocaleDateString('fr-FR')) return; // garde le taux saisi aujourd'hui
-      t = { taux: Math.round(n * 100) / 100, date: new Date((d.time_last_update_unix || Date.now() / 1000) * 1000).toLocaleDateString('fr-FR'), source: 'ExchangeRate-API' };
+      t = { taux: Math.round(n * 100) / 100, usd: d.rates.USD || 1.16, date: new Date((d.time_last_update_unix || Date.now() / 1000) * 1000).toLocaleDateString('fr-FR'), source: 'ExchangeRate-API' };
       try { localStorage.setItem(KEY, JSON.stringify(t)); } catch(e){}
       refresh();
     }).catch(function(){});
