@@ -13,6 +13,8 @@
   var auth = firebase.auth(), db = firebase.firestore();
   try { db.enablePersistence({synchronizeTabs:true}).catch(function(){}); } catch(e){}
   var ref = db.collection('voyage').doc('prive');
+  // Enregistrement d'un document par les autres modules (ex. activités), réservé aux parents par les règles
+  window.EGYPTE_SAVE = function(id, obj){ return db.collection('voyage').doc(id).set(obj); };
 
   var PARENTS = ['vincent.ferrand@gmail.com', 'myriamferrand13@gmail.com'];
   var editable = false;
@@ -173,7 +175,7 @@
   function startPhotos(){
     phBox.hidden = false; phAdd.hidden = !editable; depBox.hidden = !editable; depAdd.hidden = !editable;
     unsubPh = db.collection('voyage').onSnapshot(function(qs){
-      photos = {}; deps = {}; qs.forEach(function(d){ if(d.id.indexOf('photo-') === 0) photos[d.id] = d.data(); else if(d.id.indexOf('dep-') === 0) deps[d.id] = d.data(); }); renderPhotos(); renderDeps();
+      photos = {}; deps = {}; qs.forEach(function(d){ if(d.id.indexOf('photo-') === 0) photos[d.id] = d.data(); else if(d.id.indexOf('dep-') === 0) deps[d.id] = d.data(); else if(d.id === 'activites') window.dispatchEvent(new CustomEvent('prive-activites', {detail: d.data()})); }); renderPhotos(); renderDeps();
     }, function(){ phBox.hidden = true; depBox.hidden = true; });
   }
   function stopPhotos(){ if(unsubPh){ unsubPh(); unsubPh = null; } phBox.hidden = true; phGrid.innerHTML = ''; photos = {}; depBox.hidden = true; deps = {}; }

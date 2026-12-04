@@ -134,6 +134,29 @@
     syncOv();
   });
 
+
+  // Lecture à voix haute des fiches (🔊 Lire) : voix de la langue affichée
+  window.parler = function(texte, lang, fin){
+    if(!window.speechSynthesis){ return false; }
+    speechSynthesis.cancel();
+    var v = speechSynthesis.getVoices(), pref = {fr: /^fr/i, en: /^en/i, ar: /^ar/i}[lang] || /^fr/i;
+    var voix = (lang === 'ar' && v.filter(function(x){ return /^ar[-_]EG/i.test(x.lang); })[0]) || v.filter(function(x){ return pref.test(x.lang); })[0];
+    var u = new SpeechSynthesisUtterance(texte); u.lang = voix ? voix.lang : ({fr:'fr-FR', en:'en-GB', ar:'ar-EG'}[lang] || 'fr-FR');
+    if(voix) u.voice = voix; u.rate = 0.9; if(fin){ u.onend = fin; u.onerror = fin; }
+    speechSynthesis.speak(u); return true;
+  };
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-lire]'); if(!b) return;
+    if(b.classList.contains('on')){ speechSynthesis.cancel(); b.classList.remove('on'); b.textContent = '🔊 Lire'; return; }
+    var f = document.querySelector(b.dataset.lire + ' .fiche'); if(!f) return;
+    // Numéros lus chiffre par chiffre, plus compréhensibles
+    var t = f.innerText.replace(/\+?\d[\d ]{6,}\d/g, function(n){ return n.replace(/\s/g, '').split('').join(' '); });
+    if(!window.parler(t, f.getAttribute('lang') || 'fr', function(){ b.classList.remove('on'); b.textContent = '🔊 Lire'; })){ b.textContent = 'Son indisponible'; return; }
+    b.classList.add('on'); b.textContent = '⏹ Stop';
+  });
+  // On coupe la voix quand on ferme une fiche ou qu'on change de langue
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('[data-close],.ov-tabs [data-lang]') && window.speechSynthesis){ speechSynthesis.cancel(); document.querySelectorAll('[data-lire].on').forEach(function(b){ b.classList.remove('on'); b.textContent = '🔊 Lire'; }); } });
+
   // Installation (Android / ordinateur)
   var deferred = null, ib = document.querySelector('#btn-install');
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; ib.hidden = false; });

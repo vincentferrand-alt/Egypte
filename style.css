@@ -212,3 +212,52 @@ html.ov-ouvert,html.ov-ouvert body{overflow:hidden}
 .dep-m{font-weight:700;text-align:right}
 .dep-m small{display:block;font-weight:400}
 .dep-l .del{font:inherit;border:0;background:transparent;color:var(--warn);cursor:pointer;padding:4px 6px}
+/* ---- Catégories : une couleur par type de bloc ---- */
+:root{--c-urg:#c62828;--c-voyage:#1f5fa8;--c-place:#2e7d4f;--c-sante:#b26a00;--c-prive:#6a3fa0;
+  --c-voyage-soft:#e3edf9;--c-place-soft:#e1f2e7;--c-sante-soft:#fbeedb;--c-prive-soft:#efe7f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-voyage:#7fb0ec;--c-place:#6fcf97;--c-sante:#f0b35a;--c-prive:#b99ae6;
+  --c-voyage-soft:#16263a;--c-place-soft:#183324;--c-sante-soft:#3a2a14;--c-prive-soft:#2a1f3a}}
+.cat-voyage{--cat:var(--c-voyage);--cat-soft:var(--c-voyage-soft)}
+.cat-place{--cat:var(--c-place);--cat-soft:var(--c-place-soft)}
+.cat-sante{--cat:var(--c-sante);--cat-soft:var(--c-sante-soft)}
+.cat-prive{--cat:var(--c-prive);--cat-soft:var(--c-prive-soft)}
+section[class^="cat-"]>h2{display:flex;align-items:center;gap:10px;border-left:6px solid var(--cat);padding:6px 0 6px 12px;background:linear-gradient(90deg,var(--cat-soft),transparent 80%);border-radius:4px}
+section[class^="cat-"] h3{color:var(--cat)}
+section[class^="cat-"] .item{border-top:3px solid var(--cat)}
+section[class^="cat-"] .item.alert,section[class^="cat-"] .lx{border-top-width:3px}
+.h2-i{font-size:1.3rem}
+/* Accueil : groupes */
+.grp{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin:6px 0 -6px;color:var(--muted)}
+.grp-urgence{color:var(--c-urg)}
+.grp-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grp-grid .sos{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tile{display:grid;gap:4px;justify-items:start;text-decoration:none;padding:12px;border-radius:12px;border:2px solid var(--tc);background:var(--tcs);color:var(--fg);min-height:72px}
+.tile span{font-size:1.6rem;line-height:1}
+.tile b{font-size:.95rem;color:var(--tc)}
+.t-voyage{--tc:var(--c-voyage);--tcs:var(--c-voyage-soft)}
+.t-place{--tc:var(--c-place);--tcs:var(--c-place-soft)}
+.t-sante{--tc:var(--c-sante);--tcs:var(--c-sante-soft)}
+.t-prive{--tc:var(--c-prive);--tcs:var(--c-prive-soft)}
+.legende{display:flex;flex-wrap:wrap;gap:12px;margin:-4px 0 0;font-size:.8rem;color:var(--muted)}
+.lg::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--tc);margin-right:5px;vertical-align:-1px}
+/* Onglets colorés */
+.tabs a.tab-voyage{color:var(--c-voyage)}
+.tabs a.tab-place{color:var(--c-place)}
+.tabs a.tab-sante{color:var(--c-sante)}
+.tabs a.tab-prive{color:var(--c-prive)}
+/* Bouton Lire */
+.ov-top .lire{margin-left:auto}
+.ov-top .lire.on{background:var(--warn);border-color:var(--warn)}
+#perdu .ov-top .perdu-qui,#cherche .ov-top .perdu-qui{margin-left:0;flex-basis:100%}
+/* Activités modifiables */
+.act-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.day{position:relative}
+.day .edit{position:absolute;top:8px;right:8px;font:inherit;border:0;background:transparent;cursor:pointer;font-size:1.1rem;padding:4px 6px}
+.act-form{display:grid;gap:8px}
+.act-form label{display:grid;gap:2px;font-size:.85rem;color:var(--muted)}
+.act-form input,.act-form textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.act-form .row{display:flex;gap:8px;flex-wrap:wrap}
+.btn.danger{background:transparent;color:var(--warn);border-color:var(--warn)}
+.act-tools[hidden]{display:none}
+.day .k{color:var(--cat,var(--sea))}

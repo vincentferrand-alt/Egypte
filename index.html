@@ -33,7 +33,7 @@
     </div>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <a href="#accueil">Accueil</a><a href="#perdu" class="tab-perdu">🆘 Je suis perdu</a><a href="#cherche" class="tab-perdu" id="tab-cherche" hidden>🔎 Je cherche</a><a href="#frise">Frise</a><a href="#todo">À faire</a><a href="#documents">Documents</a><a href="#valises">Valises</a><a href="#activites">Activités</a><a href="#lexique">Lexique</a><a href="#pourboires">Pourboires</a><a href="#sante">Diabète</a><a href="#infos">Infos pratiques</a><a href="#change">Convertisseur</a><a href="#prive">Espace privé</a><a href="#app" id="tab-app">Application</a>
+    <a href="#accueil">🏠 Accueil</a><a href="#perdu" class="tab-perdu">🆘 Je suis perdu</a><a href="#cherche" class="tab-perdu" id="tab-cherche" hidden>🔎 Je cherche</a><a href="#activites" class="tab-place">🏖️ Activités</a><a href="#lexique" class="tab-place">🗣️ Lexique</a><a href="#pourboires" class="tab-place">💵 Pourboires</a><a href="#change" class="tab-place">💱 Convertir</a><a href="#frise" class="tab-voyage">✈️ Frise</a><a href="#todo" class="tab-voyage">✅ À faire</a><a href="#documents" class="tab-voyage">📄 Documents</a><a href="#valises" class="tab-voyage">🧳 Valises</a><a href="#infos" class="tab-voyage">ℹ️ Infos</a><a href="#sante" class="tab-sante">💉 Diabète</a><a href="#prive" class="tab-prive">🔒 Espace privé</a><a href="#app" id="tab-app" class="tab-voyage">📲 Application</a>
   </nav>
 </header>
 
@@ -41,11 +41,29 @@
 <!-- ACCUEIL -->
 <section id="accueil" class="hero">
   <div class="countdown" id="countdown"><span class="cd-n">–</span><span class="cd-l">jours avant le départ</span></div>
+  <h2 class="grp grp-urgence"><span aria-hidden="true">🚨</span> Urgences</h2>
+  <div class="grp-grid">
   <a class="sos" href="#perdu"><span class="sos-i" aria-hidden="true">🆘</span><span><b>Je suis perdu</b><small>Aron · Sienna : ta fiche à montrer à un adulte</small></span></a>
   <a class="sos sos-parent" href="#cherche" id="sos-parent" hidden><span class="sos-i" aria-hidden="true">🔎</span><span><b>Je cherche mes enfants</b><small>Pour papa et maman : fiche à montrer, en 3 langues</small></span></a>
   <a class="sos sos-hypo" href="#hypo" id="sos-hypo" hidden><span class="sos-i" aria-hidden="true">🍬</span><span><b>Besoin de sucre</b><small>Carte hypo à montrer, en 3 langues</small></span></a>
-  <a class="conv-btn" href="#change"><span class="conv-i" aria-hidden="true">💱</span><span><b>Convertir € ⇄ £E</b><small>Euros et livres égyptiennes, taux du jour</small></span></a>
+  </div>
+  <h2 class="grp grp-rappel"><span aria-hidden="true">📅</span> Rappels</h2>
   <div class="rappels" id="rappels" aria-live="polite"></div>
+  <h2 class="grp grp-outils"><span aria-hidden="true">🧭</span> Rubriques</h2>
+  <nav class="tiles" aria-label="Rubriques">
+    <a class="tile t-place" href="#change"><span aria-hidden="true">💱</span><b>Convertir € ⇄ £E</b></a>
+    <a class="tile t-place" href="#activites"><span aria-hidden="true">🏖️</span><b>Activités</b></a>
+    <a class="tile t-place" href="#lexique"><span aria-hidden="true">🗣️</span><b>Lexique arabe</b></a>
+    <a class="tile t-place" href="#pourboires"><span aria-hidden="true">💵</span><b>Pourboires</b></a>
+    <a class="tile t-voyage" href="#frise"><span aria-hidden="true">✈️</span><b>Frise des vols</b></a>
+    <a class="tile t-voyage" href="#todo"><span aria-hidden="true">✅</span><b>À faire</b></a>
+    <a class="tile t-voyage" href="#documents"><span aria-hidden="true">📄</span><b>Documents</b></a>
+    <a class="tile t-voyage" href="#valises"><span aria-hidden="true">🧳</span><b>Valises</b></a>
+    <a class="tile t-voyage" href="#infos"><span aria-hidden="true">ℹ️</span><b>Infos pratiques</b></a>
+    <a class="tile t-sante" href="#sante"><span aria-hidden="true">💉</span><b>Diabète</b></a>
+    <a class="tile t-prive" href="#prive"><span aria-hidden="true">🔒</span><b>Espace privé</b></a>
+  </nav>
+  <p class="legende"><span class="lg t-place">Sur place</span><span class="lg t-voyage">Préparer le voyage</span><span class="lg t-sante">Santé</span><span class="lg t-prive">Privé</span></p>
   <h1>Marseille ⇄ Charm el-Cheikh</h1>
   <p class="lede">Du vendredi 25 décembre 2026 au mercredi 6 janvier 2027 · 2 adultes, 2 enfants (10 et 14 ans) · Turkish Airlines via Istanbul · hôtel all inclusive au bord de la mer Rouge.</p>
   <div class="grid4">
@@ -62,8 +80,8 @@
 </section>
 
 <!-- FRISE -->
-<section id="frise">
-  <h2>Frise chronologique</h2>
+<section id="frise" class="cat-voyage">
+  <h2><span class="h2-i" aria-hidden="true">✈️</span> Frise chronologique</h2>
   <p class="sub">Heures locales. Marseille UTC+1 · Istanbul UTC+3 · Charm el-Cheikh UTC+2.</p>
   <div class="legs">
     <div class="leg">
@@ -98,8 +116,8 @@
 </section>
 
 <!-- TODO -->
-<section id="todo">
-  <h2>À faire avant le départ</h2>
+<section id="todo" class="cat-voyage">
+  <h2><span class="h2-i" aria-hidden="true">✅</span> À faire avant le départ</h2>
   <p class="sub">Les cases cochées restent enregistrées sur cet appareil. <span id="todo-progress"></span></p>
   <div class="checks" id="checks">
     <h3>Cette semaine</h3>
@@ -126,8 +144,8 @@
 </section>
 
 <!-- DOCUMENTS -->
-<section id="documents">
-  <h2>Documents importants</h2>
+<section id="documents" class="cat-voyage">
+  <h2><span class="h2-i" aria-hidden="true">📄</span> Documents importants</h2>
   <p class="sub">Les originaux sont dans le dossier Drive privé « Egypte 2026 ». Il faut être connecté au bon compte Google pour les ouvrir.</p>
   <a class="item doc main" href="https://drive.google.com/drive/folders/1z6jnykgtg5qvE6nWpuxdt45hVhE9kRWN" target="_blank" rel="noopener"><b>Ouvrir le dossier Drive</b><span>Billets, confirmation de l'hôtel, guide de préparation</span></a>
   <h3>À imprimer et à garder en photo</h3>
@@ -142,8 +160,8 @@
 </section>
 
 <!-- VALISES -->
-<section id="valises">
-  <h2>Valises</h2>
+<section id="valises" class="cat-voyage">
+  <h2><span class="h2-i" aria-hidden="true">🧳</span> Valises</h2>
   <p class="sub">Fin décembre à Charm el-Cheikh : environ 22–25 °C le jour, 13–16 °C le soir, souvent du vent, mer vers 22–23 °C.</p>
   <div class="grid3">
     <div class="col">
@@ -178,8 +196,8 @@
 </section>
 
 <!-- INFOS -->
-<section id="infos">
-  <h2>Infos pratiques</h2>
+<section id="infos" class="cat-voyage">
+  <h2><span class="h2-i" aria-hidden="true">ℹ️</span> Infos pratiques</h2>
   <div class="grid2">
     <article class="item info"><h3>Visa</h3><p>Obligatoire. À l'arrivée : 30 USD par personne en entrée simple, en espèces uniquement (USD ou euros), guichets ouverts 24h/24. Le visa spécial Sinaï ne permet pas de sortir du Sud-Sinaï et ne se modifie pas sur place.</p></article>
     <article class="item info"><h3>Passeport ou carte d'identité</h3><p>Valide au moins 6 mois après le retour, soit jusqu'au 6 juillet 2027. Le passeport est préférable. 2 photos d'identité par personne.</p></article>
@@ -194,41 +212,30 @@
 </section>
 
 <!-- ACTIVITES -->
-<section id="activites">
-  <h2>Activités jour par jour</h2>
-  <p class="sub">Suggestions à adapter. Réserver par l'hôtel ou une agence reconnue, et vérifier l'âge minimum de chaque activité.</p>
-  <div class="days">
-    <article class="item day"><span class="k">Sam. 26 déc.</span><b>Arrivée et repos</b><p>Arrivée vers 5h, sieste, piscine. Pas d'activité ce jour-là.</p></article>
-    <article class="item day"><span class="k">Dim. 27 déc.</span><b>Plage et récif de l'hôtel</b><p>Premier masque-tuba depuis la plage.</p><p class="emp">À emporter : crème solaire, t-shirt anti-UV, chaussures d'eau, sucre pour Sienna.</p></article>
-    <article class="item day"><span class="k">Lun. 28 déc.</span><b>Ras Mohammed en bateau</b><p>Parc national, la plus belle sortie snorkeling. Journée entière, départ vers 8h, retour vers 16h.</p><p class="emp">À emporter : serviettes, coupe-vent (vent sur le bateau), pochette froide pour l'insuline, copies des passeports, petits billets pour l'équipage.</p></article>
-    <article class="item day"><span class="k">Mar. 29 déc.</span><b>Journée à l'hôtel</b><p>Récupérer après la grosse sortie en mer.</p></article>
-    <article class="item day"><span class="k">Mer. 30 déc.</span><b>Désert au coucher du soleil</b><p>Quad ou buggy, puis dîner bédouin. Le quad seul est souvent réservé aux 16 ans et plus : Aron et Sienna en passager ou en buggy avec un parent.</p><p class="emp">À emporter : foulard et lunettes contre le sable, pull (il fait frais le soir).</p></article>
-    <article class="item day"><span class="k">Jeu. 31 déc.</span><b>Réveillon</b><p>Repos dans la journée. Dîner de gala obligatoire à l'hôtel le soir.</p></article>
-    <article class="item day"><span class="k">Ven. 1er janv.</span><b>Journée libre</b><p>Piscine, plage, jeux.</p></article>
-    <article class="item day"><span class="k">Sam. 2 janv.</span><b>Soirée à Naama Bay ou au Vieux Marché</b><p>Balade, boutiques, souvenirs. Négocier les prix.</p><p class="emp">À emporter : petites coupures en livres.</p></article>
-    <article class="item day"><span class="k">Dim. 3 janv.</span><b>Bateau vers Tiran ou White Island</b><p>Snorkeling. Pour ceux qui ne veulent pas nager : bateau à fond de verre ou semi-sous-marin.</p></article>
-    <article class="item day"><span class="k">Lun. 4 janv.</span><b>Journée libre</b><p>Dernières courses. Confirmer le transfert du 6 janvier à 01:45.</p></article>
-    <article class="item day"><span class="k">Mar. 5 janv.</span><b>Départ de la chambre à midi</b><p>Enregistrement en ligne du retour à 04:55. Nuit du 5 au 6 à régler avec l'hôtel.</p></article>
-  </div>
+<section id="activites" class="cat-place">
+  <h2><span class="h2-i" aria-hidden="true">🏖️</span> Activités jour par jour</h2>
+  <p class="sub">Suggestions à adapter : papa et maman peuvent les modifier (✏️). Réserver par l'hôtel ou une agence reconnue, et vérifier l'âge minimum.</p>
+  <div class="act-tools" id="act-tools" hidden><button class="btn" type="button" id="act-add">＋ Ajouter une activité</button><span class="sub" id="act-msg" aria-live="polite"></span></div>
+  <div class="days" id="act-liste"></div>
 </section>
 
 <!-- LEXIQUE -->
-<section id="lexique">
-  <h2>Petit lexique arabe égyptien</h2>
+<section id="lexique" class="cat-place">
+  <h2><span class="h2-i" aria-hidden="true">🗣️</span> Petit lexique arabe égyptien</h2>
   <p class="sub">Touche une phrase pour l'entendre. <span id="lx-voix"></span></p>
   <div id="lx-liste"></div>
 </section>
 
 <!-- POURBOIRES -->
-<section id="pourboires">
-  <h2>Pourboires (bakchich)</h2>
+<section id="pourboires" class="cat-place">
+  <h2><span class="h2-i" aria-hidden="true">💵</span> Pourboires (bakchich)</h2>
   <p class="sub">Montants indicatifs, en livres égyptiennes. Prévoir beaucoup de petits billets de 10, 20 et 50. Les pièces en euros ne sont pas acceptées.</p>
   <div class="grid2" id="pb-liste"></div>
 </section>
 
 <!-- SANTE -->
-<section id="sante">
-  <h2>Voyager avec un diabète</h2>
+<section id="sante" class="cat-sante">
+  <h2><span class="h2-i" aria-hidden="true">💉</span> Voyager avec un diabète</h2>
   <p class="sub">Repères pratiques pour Sienna. À valider avec son diabétologue avant le départ.</p>
   <a class="sos sos-hypo" href="#hypo"><span class="sos-i" aria-hidden="true">🍬</span><span><b>Carte « Besoin de sucre »</b><small>À montrer en cas d'hypo, en 3 langues</small></span></a>
   <div class="grid2">
@@ -244,8 +251,8 @@
 </section>
 
 <!-- PRIVE -->
-<section id="prive">
-  <h2>Espace privé</h2>
+<section id="prive" class="cat-prive">
+  <h2><span class="h2-i" aria-hidden="true">🔒</span> Espace privé</h2>
   <p class="sub" id="prive-statut">Chargement…</p>
   <div class="pv-auth"><button id="btn-login" class="btn" type="button" hidden>Se connecter avec Google</button><button id="btn-logout" class="btn ghost" type="button" hidden>Se déconnecter</button></div>
   <div id="prive-contenu"></div>
@@ -279,8 +286,8 @@
 </section>
 
 <!-- APP -->
-<section id="app">
-  <h2>Installer le guide sur le téléphone</h2>
+<section id="app" class="cat-voyage">
+  <h2><span class="h2-i" aria-hidden="true">📲</span> Installer le guide sur le téléphone</h2>
   <p class="sub">Une fois installé, le guide s'ouvre comme une application, sans la barre du navigateur, et reste lisible sans connexion.</p>
   <div class="grid2">
     <article class="item info"><h3>iPhone (Safari)</h3><ol><li>Ouvrir ce site dans Safari.</li><li>Toucher le bouton Partager (carré avec une flèche).</li><li>Choisir « Sur l'écran d'accueil », puis « Ajouter ».</li></ol></article>
@@ -291,7 +298,7 @@
 </main>
 <!-- JE SUIS PERDU (fenêtre) -->
 <div class="ov" id="perdu" hidden role="dialog" aria-modal="true" aria-label="Je suis perdu">
-  <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button><div class="perdu-qui" id="perdu-qui"></div></div>
+  <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button><button class="btn lire" type="button" data-lire="#perdu">🔊 Lire</button><div class="perdu-qui" id="perdu-qui"></div></div>
   <div class="ov-body"><div id="perdu-carte"></div><p class="sub" id="perdu-msg" aria-live="polite"></p></div>
   <nav class="ov-tabs" id="perdu-langues" aria-label="Langue">
     <button type="button" data-lang="fr" lang="fr">Français</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ar" lang="ar">عربي</button>
@@ -300,7 +307,7 @@
 
 <!-- JE CHERCHE MES ENFANTS (fenêtre, parents) -->
 <div class="ov" id="cherche" hidden role="dialog" aria-modal="true" aria-label="Je cherche mes enfants">
-  <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button><div class="perdu-qui" id="cherche-qui"></div></div>
+  <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button><button class="btn lire" type="button" data-lire="#cherche">🔊 Lire</button><div class="perdu-qui" id="cherche-qui"></div></div>
   <div class="ov-body"><div id="cherche-carte"></div><p class="sub" id="cherche-msg" aria-live="polite"></p></div>
   <nav class="ov-tabs" id="cherche-langues" aria-label="Langue">
     <button type="button" data-lang="fr" lang="fr">Français</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ar" lang="ar">عربي</button>
@@ -309,7 +316,7 @@
 
 <!-- CARTE HYPO (fenêtre) -->
 <div class="ov" id="hypo" hidden role="dialog" aria-modal="true" aria-label="Besoin de sucre">
-  <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button></div>
+  <div class="ov-top"><button class="btn ghost" type="button" data-close>✕ Fermer</button><button class="btn lire" type="button" data-lire="#hypo">🔊 Lire</button></div>
   <div class="ov-body"><div id="hypo-carte"></div></div>
   <nav class="ov-tabs" id="hypo-langues" aria-label="Langue">
     <button type="button" data-lang="fr" lang="fr">Français</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ar" lang="ar">عربي</button>
@@ -329,7 +336,7 @@
   </div>
 </div>
 
-<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 12 · Guide préparé le 3 décembre 2026. Vérifiez les horaires dans l'appli Turkish Airlines la semaine du départ.</footer>
+<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 13 · Guide préparé le 3 décembre 2026. Vérifiez les horaires dans l'appli Turkish Airlines la semaine du départ.</footer>
 <script src="app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>

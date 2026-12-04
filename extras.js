@@ -62,6 +62,68 @@
   window.addEventListener('prive-data', function(ev){ var d = ev.detail || {}; moi = (d.email || '').toLowerCase(); if(d.data && d.data.fiche) fiche = d.data.fiche; boutonHypo(); hypo(); });
   boutonHypo(); hypo();
 
+  // ---------- Activités jour par jour (modifiables par les parents, document voyage/activites) ----------
+  var ACT_DEF = [
+    ['2026-12-26', 'Arrivée et repos', 'Arrivée vers 5h, sieste, piscine. Pas d\'activité ce jour-là.', ''],
+    ['2026-12-27', 'Plage et récif de l\'hôtel', 'Premier masque-tuba depuis la plage.', 'Crème solaire, t-shirt anti-UV, chaussures d\'eau, sucre pour Sienna.'],
+    ['2026-12-28', 'Ras Mohammed en bateau', 'Parc national, la plus belle sortie snorkeling. Journée entière, départ vers 8h, retour vers 16h.', 'Serviettes, coupe-vent, pochette froide pour l\'insuline, copies des passeports, petits billets pour l\'équipage.'],
+    ['2026-12-29', 'Journée à l\'hôtel', 'Récupérer après la grosse sortie en mer.', ''],
+    ['2026-12-30', 'Désert au coucher du soleil', 'Quad ou buggy, puis dîner bédouin. Le quad seul est souvent réservé aux 16 ans et plus : Aron et Sienna en passager ou en buggy avec un parent.', 'Foulard et lunettes contre le sable, pull (il fait frais le soir).'],
+    ['2026-12-31', 'Réveillon', 'Repos dans la journée. Dîner de gala obligatoire à l\'hôtel le soir.', ''],
+    ['2027-01-01', 'Journée libre', 'Piscine, plage, jeux.', ''],
+    ['2027-01-02', 'Soirée à Naama Bay ou au Vieux Marché', 'Balade, boutiques, souvenirs. Négocier les prix.', 'Petites coupures en livres.'],
+    ['2027-01-03', 'Bateau vers Tiran ou White Island', 'Snorkeling. Pour ceux qui ne veulent pas nager : bateau à fond de verre ou semi-sous-marin.', ''],
+    ['2027-01-04', 'Journée libre', 'Dernières courses. Confirmer le transfert du 6 janvier à 01:45.', ''],
+    ['2027-01-05', 'Départ de la chambre à midi', 'Enregistrement en ligne du retour à 04:55. Nuit du 5 au 6 à régler avec l\'hôtel.', '']
+  ].map(function(a, i){ return {id: 'a' + i, date: a[0], titre: a[1], texte: a[2], emporter: a[3]}; });
+  var AKEY = 'egypte2026-activites', acts = ACT_DEF, actListe = document.querySelector('#act-liste'), actTools = document.querySelector('#act-tools'), actMsg = document.querySelector('#act-msg');
+  try { var sa = JSON.parse(localStorage.getItem(AKEY) || 'null'); if(sa && sa.length) acts = sa; } catch(e){}
+  var editId = null;
+  var estParent = function(){ return PARENTS.indexOf(moi) >= 0 && typeof window.EGYPTE_SAVE === 'function'; };
+  function fmtJour(d){ return new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'}); }
+  function formAct(a){
+    return '<form class="item day act-form" data-form="' + a.id + '">' +
+      '<label>Date<input type="date" name="date" value="' + esc(a.date) + '" min="2026-12-25" max="2027-01-06" required></label>' +
+      '<label>Activité<input type="text" name="titre" value="' + esc(a.titre) + '" required></label>' +
+      '<label>Détails<textarea name="texte" rows="3">' + esc(a.texte) + '</textarea></label>' +
+      '<label>À emporter<input type="text" name="emporter" value="' + esc(a.emporter) + '"></label>' +
+      '<div class="row"><button class="btn" type="submit">Enregistrer</button><button class="btn ghost" type="button" data-annuler>Annuler</button>' +
+      (a.id.indexOf('new') === 0 ? '' : '<button class="btn danger" type="button" data-suppr="' + a.id + '">Supprimer</button>') + '</div></form>';
+  }
+  function renderActs(){
+    actTools.hidden = !estParent();
+    var liste = acts.slice().sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    if(editId && editId.indexOf('new') === 0) liste.unshift({id: editId, date: '2026-12-27', titre: '', texte: '', emporter: ''});
+    actListe.innerHTML = liste.map(function(a){
+      if(a.id === editId) return formAct(a);
+      return '<article class="item day"><span class="k">' + fmtJour(a.date) + '</span><b>' + esc(a.titre) + '</b>' + (a.texte ? '<p>' + esc(a.texte) + '</p>' : '') +
+        (a.emporter ? '<p class="emp">À emporter : ' + esc(a.emporter) + '</p>' : '') +
+        (estParent() ? '<button class="edit" type="button" data-edit="' + a.id + '" aria-label="Modifier ' + esc(a.titre) + '">✏️</button>' : '') + '</article>';
+    }).join('');
+  }
+  function enregistrer(liste){
+    actMsg.textContent = 'Enregistrement…';
+    window.EGYPTE_SAVE('activites', {liste: liste, maj: new Date().toISOString()})
+      .then(function(){ actMsg.textContent = 'Enregistré.'; }).catch(function(e){ actMsg.textContent = e.code === 'permission-denied' ? 'Seuls les parents peuvent modifier.' : 'Erreur : ' + e.message; });
+    acts = liste; editId = null; try { localStorage.setItem(AKEY, JSON.stringify(acts)); } catch(e){} renderActs();
+  }
+  document.querySelector('#act-add').addEventListener('click', function(){ editId = 'new' + Date.now(); renderActs(); var i = actListe.querySelector('[name=titre]'); if(i) i.focus(); });
+  actListe.addEventListener('click', function(e){
+    var b = e.target.closest('[data-edit]'); if(b){ editId = b.dataset.edit; renderActs(); return; }
+    if(e.target.closest('[data-annuler]')){ editId = null; renderActs(); return; }
+    var d = e.target.closest('[data-suppr]'); if(d){
+      if(d.dataset.confirm !== '1'){ d.dataset.confirm = '1'; d.textContent = 'Confirmer la suppression'; return; }
+      enregistrer(acts.filter(function(a){ return a.id !== d.dataset.suppr; })); }
+  });
+  actListe.addEventListener('submit', function(e){
+    e.preventDefault(); var f = e.target, id = f.dataset.form;
+    var a = {id: id.indexOf('new') === 0 ? 'a' + Date.now() : id, date: f.date.value, titre: f.titre.value.trim(), texte: f.texte.value.trim(), emporter: f.emporter.value.trim()};
+    enregistrer(acts.filter(function(x){ return x.id !== id; }).concat([a]));
+  });
+  window.addEventListener('prive-activites', function(ev){ var d = ev.detail || {}; if(d.liste && !editId){ acts = d.liste; try { localStorage.setItem(AKEY, JSON.stringify(acts)); } catch(e){} renderActs(); } });
+  window.addEventListener('prive-data', function(){ setTimeout(renderActs, 0); });
+  renderActs();
+
   // ---------- Lexique parlé ----------
   var LX = [
     ['Politesse', [
