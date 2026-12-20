@@ -149,7 +149,7 @@
   view.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive: true});
   view.addEventListener('touchend', function(e){ if(tx == null) return; var dx = e.changedTouches[0].clientX - tx; if(Math.abs(dx) > 50) suiv(dx < 0 ? 1 : -1); tx = null; });
   document.addEventListener('keydown', function(e){ if(view.hidden) return; if(e.key === 'Escape') closeBig(); if(e.key === 'ArrowRight') suiv(1); if(e.key === 'ArrowLeft') suiv(-1); });
-  var CATS = [['passeport','Passeports'],['cni','Cartes d\'identité'],['avion','Documents d\'avion'],['plongee','Plongée'],['activite','Activités'],['divers','Captures diverses']];
+  var CATS = [['passeport','Passeports'],['cni','Cartes d\'identité'],['avion','Documents d\'avion'],['sienna','Sienna : santé et diabète'],['plongee','Plongée'],['activite','Activités'],['divers','Captures diverses']];
   function card(k, ids){ var p = photos[ids[0]], n = ids.length;
     return '<div class="ph item"><button class="open" type="button" data-grp="' + esc(k) + '" aria-label="Agrandir ' + esc(p.titre) + '"><img src="' + p.img + '" alt="">' +
       (n > 1 ? '<span class="ph-n">' + n + ' photos</span>' : '') + '</button>' +
