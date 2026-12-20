@@ -9,18 +9,17 @@
   // ---------- Rappels : ce qu'il faut faire aujourd'hui ou bientôt ----------
   // [début, fin (incluse), titre, détail] en heure de Paris
   var R = [
-    ['2026-12-01', '2026-12-15', 'Cette semaine', 'Nuit du 5 au 6 janvier et arrivée anticipée à régler avec l\'hôtel. Assurance et transferts aéroport.'],
-    ['2026-12-05', '2026-12-15', 'Diabétologue', 'Ordonnance, certificat médical en anglais, matériel en double pour Sienna.'],
-    ['2026-12-10', '2026-12-15', 'Photos d\'identité', '2 par personne, pour les visas.'],
-    ['2026-12-16', '2026-12-22', 'Argent', 'Retirer 120 USD pour les visas et des petites coupures pour les pourboires. Prévenir la banque.'],
-    ['2026-12-22', '2026-12-24', 'Valises', 'Peser les valises (23 kg max), insuline et matériel en cabine, batteries externes en cabine.'],
-    ['2026-12-24', '2026-12-24', 'Enregistrement en ligne ce soir à 18:20', 'Dans l\'appli Turkish Airlines. Cartes d\'embarquement sur le téléphone, et imprimées en secours.'],
-    ['2026-12-25', '2026-12-25', 'Départ aujourd\'hui', 'Partir de la maison vers 15:15, être à l\'aéroport à 16:00, terminal 1. Passeports et 120 USD en espèces pour les visas.'],
-    ['2026-12-26', '2026-12-26', 'Arrivée à 04:00', 'Acheter les visas au guichet avant les passeports : 30 USD par personne.'],
-    ['2026-12-30', '2026-12-31', 'Réveillon', 'Dîner de gala obligatoire le 31 au soir.'],
-    ['2027-01-03', '2027-01-04', 'Préparer le retour', 'Confirmer le transfert du 6 janvier à 01:45 et la nuit du 5 au 6 avec l\'hôtel.'],
-    ['2027-01-05', '2027-01-05', 'Dernier jour', 'Enregistrement en ligne à 04:55. Chambre à libérer à midi. Départ de l\'hôtel cette nuit à 01:45.'],
-    ['2027-01-06', '2027-01-06', 'Retour', 'Vol à 04:55, correspondance de 7 h à Istanbul, arrivée à Marseille à 17:15.']
+    ['2026-12-20', '2026-12-21', 'Plongée : inscription', 'Remplir le formulaire d\'inscription Red Sea Diving College, puis payer l\'acompte e-learning de 85 € (non remboursable). Total plongée famille : 637 € hors assurance.'],
+    ['2026-12-22', '2026-12-23', 'E-mail à l\'hôtel', 'Arrivée anticipée le 26 décembre et late check-out le 5 janvier jusqu\'au départ de nuit.'],
+    ['2026-12-22', '2026-12-24', 'Valises et documents', 'Passeports des 4, certificats médicaux, carte de niveau et carnet de plongée de Vincent, petites coupures en euros, carte bancaire pour l\'assurance rapatriement. Peser les valises (23 kg max).'],
+    ['2026-12-24', '2026-12-24', 'Enregistrement en ligne ce soir vers 18:20', 'Turkish Airlines, sièges déjà ensemble. Cartes d\'embarquement sur le téléphone, et imprimées en secours.'],
+    ['2026-12-25', '2026-12-25', 'Départ aujourd\'hui', 'Parking P4 réservé à Marseille-Provence dès 15:30. Vol TK1368 à 18:20, terminal 1.'],
+    ['2026-12-26', '2026-12-26', 'Arrivée à 04:00', 'Demander le tampon gratuit « Sinai Only » au contrôle des passeports. Transfert privé confirmé, pancarte au nom de Vincent, 17 € en espèces.'],
+    ['2026-12-28', '2026-12-29', 'Plongée', 'Lundi : révision de Vincent + 2 plongées Advanced, baptêmes de Miriam, Aron et Sienna. Mardi : 3 dernières plongées Advanced en bateau.'],
+    ['2026-12-30', '2026-12-31', 'Réveillon', 'Dîner de gala le 31 au soir à l\'hôtel.'],
+    ['2027-01-03', '2027-01-04', 'Préparer le retour', 'Valises le 4, quad privé au coucher du soleil. Confirmer le late check-out du 5.'],
+    ['2027-01-05', '2027-01-05', 'Dernier jour', 'Enregistrement en ligne du retour. Chambre jusqu\'à midi sauf late check-out. Départ de l\'hôtel cette nuit à 02:00.'],
+    ['2027-01-06', '2027-01-06', 'Retour', 'Vol à 04:55, correspondance de 7 h à Istanbul, arrivée à Marseille à 17:15, voiture au parking P4.']
   ];
   var jour = function(d){ return d.toLocaleDateString('sv-SE', {timeZone: 'Europe/Paris'}); };
   // Les 2 prochaines choses : rappels en cours ou à venir, et activités prévues (modifiables)
@@ -66,19 +65,19 @@
 
   // ---------- Activités jour par jour (modifiables par les parents, document voyage/activites) ----------
   var ACT_DEF = [
-    ['2026-12-26', 'Arrivée et repos', 'Arrivée vers 5h, sieste, piscine. Pas d\'activité ce jour-là.', ''],
-    ['2026-12-27', 'Plage et récif de l\'hôtel', 'Premier masque-tuba depuis la plage.', 'Crème solaire, t-shirt anti-UV, chaussures d\'eau, sucre pour Sienna.'],
-    ['2026-12-28', 'Ras Mohammed en bateau', 'Parc national, la plus belle sortie snorkeling. Journée entière, départ vers 8h, retour vers 16h.', 'Serviettes, coupe-vent, pochette froide pour l\'insuline, copies des passeports, petits billets pour l\'équipage.'],
-    ['2026-12-29', 'Journée à l\'hôtel', 'Récupérer après la grosse sortie en mer.', ''],
-    ['2026-12-30', 'Désert au coucher du soleil', 'Quad ou buggy, puis dîner bédouin. Le quad seul est souvent réservé aux 16 ans et plus : Aron et Sienna en passager ou en buggy avec un parent.', 'Foulard et lunettes contre le sable, pull (il fait frais le soir).'],
-    ['2026-12-31', 'Réveillon', 'Repos dans la journée. Dîner de gala obligatoire à l\'hôtel le soir.', ''],
-    ['2027-01-01', 'Journée libre', 'Piscine, plage, jeux.', ''],
-    ['2027-01-02', 'Soirée à Naama Bay ou au Vieux Marché', 'Balade, boutiques, souvenirs. Négocier les prix.', 'Petites coupures en livres.'],
-    ['2027-01-03', 'Bateau vers Tiran ou White Island', 'Snorkeling. Pour ceux qui ne veulent pas nager : bateau à fond de verre ou semi-sous-marin.', ''],
-    ['2027-01-04', 'Journée libre', 'Dernières courses. Confirmer le transfert du 6 janvier à 01:45.', ''],
-    ['2027-01-05', 'Départ de la chambre à midi', 'Enregistrement en ligne du retour à 04:55. Nuit du 5 au 6 à régler avec l\'hôtel.', '']
+    ['2026-12-26', 'Arrivée et repos', 'Arrivée à l\'hôtel vers 5h, transfert privé confirmé. Early check-in si accordé, sinon petit-déjeuner, piscine et plage dès l\'arrivée, chambre au plus tard à 14h. Récif de l\'hôtel en fin de matinée si en forme.', 'Sucre pour Sienna, maillots accessibles dans le bagage cabine.'],
+    ['2026-12-27', 'Récif de l\'hôtel et Old Market', 'Snorkeling sur le récif maison (Ras Um Sid). En fin de journée, Old Market et mosquée Al-Sahaba illuminée (taxi environ 15 min).', 'Crème solaire, t-shirt anti-UV, chaussures d\'eau, tenue couvrante pour la mosquée, passeports originaux.'],
+    ['2026-12-28', 'Plongée jour 1 : baptêmes et Advanced', 'Red Sea Diving College, transfert club gratuit (environ 20 min). Vincent : 1 plongée de révision des compétences (40 €) puis 2 plongées PADI Advanced depuis la plage. Miriam, Aron et Sienna : baptême Discover Scuba en 2 plongées au même endroit, moniteurs différents, moniteur francophone.', 'Certificats médicaux des 4, carte de niveau et carnet de Vincent, serviettes, sucre pour Sienna.'],
+    ['2026-12-29', 'Plongée jour 2 : Advanced en bateau', 'Vincent termine le PADI Advanced depuis le bateau (3 plongées, dont profonde et orientation). Famille : journée hôtel et récif, ou snorkeling bateau si envie. Total plongée famille : 637 € hors assurance, assurance sur place 8 € par personne et par jour.', 'Coupe-vent pour le bateau, pochette froide, sucre pour Sienna.'],
+    ['2026-12-30', 'Matinée culturelle à Charm', 'Cathédrale copte Heavenly (fresques du sol au plafond) puis musée Toutankhamon à Naama Bay, taxis de 15 à 20 min. Après-midi hôtel et récif. Sainte-Catherine retirée du programme : trop longue journée.', 'Tenue couvrante pour la cathédrale, petites coupures en euros.'],
+    ['2026-12-31', 'Réveillon à l\'hôtel', 'Journée détente, récif et piscine. Dîner de gala du réveillon le soir.', 'Tenue habillée.'],
+    ['2027-01-01', 'Journée libre et Farsha au coucher du soleil', 'Repos. Farsha Café en fin de journée : arriver vers 16h pour une bonne place, les lanternes s\'allument vers 16h30-17h. Taxi environ 10 min, moins de 16 ans à l\'étage supérieur.', 'Veste chaude pour le soir.'],
+    ['2027-01-02', 'Ras Mohammed en bateau', 'Snorkeling en petit groupe dans le parc national, sans White Island. Port à environ 20 min, bateau environ 45 min. À réserver sur place 2 à 3 jours avant selon le vent. Tampon Sinai Only suffisant.', 'Passeports originaux, serviettes, coupe-vent, sucre pour Sienna, petites coupures pour les droits de parc.'],
+    ['2027-01-03', 'Dahab, Blue Hole et canyon coloré', 'Journée complète : canyon coloré en jeep, petite balade à dos de dromadaire le long du rivage au Blue Hole, snorkeling en surface, déjeuner bédouin, temps libre à Dahab. Route environ 1h15 à 1h30, la plus longue journée du séjour.', 'Passeports originaux, chaussures fermées pour le canyon, maillots, serviettes, sucre pour Sienna.'],
+    ['2027-01-04', 'Valises et quad privé au coucher du soleil', 'Matinée récif et piscine, valises. Fin d\'après-midi : quad privé dans le désert, juste la famille avec guide privé, thé sous tente bédouine. Aron et Sienna en passagers derrière les parents. Station à environ 25 min.', 'Foulard et lunettes contre le sable, veste chaude, casques enfants à demander à la réservation.'],
+    ['2027-01-05', 'Journée douce et départ de nuit', 'Dernier jour tranquille à l\'hôtel. Chambre jusqu\'à midi, late check-out à négocier. Enregistrement en ligne du retour. Transfert confirmé à 02:00 dans la nuit, 17 € en espèces au chauffeur.', 'Passeports et cartes d\'embarquement accessibles.']
   ].map(function(a, i){ return {id: 'a' + i, date: a[0], titre: a[1], texte: a[2], emporter: a[3]}; });
-  var AKEY = 'egypte2026-activites', acts = ACT_DEF, actListe = document.querySelector('#act-liste'), actTools = document.querySelector('#act-tools'), actMsg = document.querySelector('#act-msg');
+  var AKEY = 'egypte2026-activites-v19', acts = ACT_DEF, actListe = document.querySelector('#act-liste'), actTools = document.querySelector('#act-tools'), actMsg = document.querySelector('#act-msg');
   try { var sa = JSON.parse(localStorage.getItem(AKEY) || 'null'); if(sa && sa.length) acts = sa; } catch(e){}
   var editId = null;
   var estParent = function(){ return PARENTS.indexOf(moi) >= 0 && typeof window.EGYPTE_SAVE === 'function'; };
@@ -122,7 +121,7 @@
     var a = {id: id.indexOf('new') === 0 ? 'a' + Date.now() : id, date: f.date.value, titre: f.titre.value.trim(), texte: f.texte.value.trim(), emporter: f.emporter.value.trim()};
     enregistrer(acts.filter(function(x){ return x.id !== id; }).concat([a]));
   });
-  window.addEventListener('prive-activites', function(ev){ var d = ev.detail || {}; if(d.liste && !editId){ acts = d.liste; try { localStorage.setItem(AKEY, JSON.stringify(acts)); } catch(e){} renderActs(); rappels(); } });
+  window.addEventListener('prive-activites', function(ev){ var d = ev.detail || {}; if(d.liste && !editId && !(d.maj && d.maj < '2026-12-20')){ acts = d.liste; try { localStorage.setItem(AKEY, JSON.stringify(acts)); } catch(e){} renderActs(); rappels(); } });
   window.addEventListener('prive-data', function(){ setTimeout(renderActs, 0); });
   renderActs(); rappels();
 
