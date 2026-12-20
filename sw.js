@@ -1,5 +1,5 @@
 /* Version 22 (Biloute, 20/12/2026) : cache v22, lien Drive e-mail club de plongée. Voir CHANGELOG.md. */
-const CACHE = 'egypte2026-v25';
+const CACHE = 'egypte2026-v26';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'private.js', 'firebase-config.js', 'perdu.js', 'change.js', 'cherche.js', 'extras.js', 'timeline.js','gate.js','meteo.js','retour.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

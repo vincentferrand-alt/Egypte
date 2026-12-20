@@ -13,6 +13,23 @@ réservation, téléphone, références, données bancaires ou de santé détail
 hors ce qui existe déjà) ; ne pas changer le design global, la navigation ni
 Firebase sans demande explicite de Vincent.
 
+## Version 26 — 20 décembre 2026, par Biloute : retour, quitter, logo
+
+- Retours de Vincent après test de la v24/v25.
+- `retour.js` réécrit : la fenêtre « Quitter l'application ? » ne
+  s'affiche que si le geste retour est fait déjà à l'accueil. Depuis une
+  rubrique, le retour ramène à l'accueil sans fenêtre (suivi de la page
+  précédente, y compris navigations pushState par clic).
+- Bouton Quitter : remonte tout l'historique empilé par l'application
+  (`history.go`) pour en sortir vraiment, repli `window.close()` puis
+  message geste accueil seulement si Android bloque encore.
+- Logo : icônes redessinées (512/192/180), soleil décalé en haut à
+  droite et bien visible à côté de la pyramide, au lieu d'être centré
+  derrière son sommet. Même palette turquoise/sable/mer.
+- `sw.js` : cache `egypte2026-v26`. Pied de page : « Version 26 ».
+  Note : l'icône sur l'écran d'accueil du téléphone peut demander une
+  réinstallation de l'application pour se mettre à jour.
+
 ## Version 25 — 20 décembre 2026, par Biloute : assurance BoursoBank
 
 - Vincent a obtenu l'attestation d'assistance et d'assurance de sa carte
