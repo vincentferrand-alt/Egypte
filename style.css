@@ -297,3 +297,32 @@ a.rappel span:last-child{color:var(--muted);font-size:.88rem}
 .retour{background:var(--catbg,#14232a)}
 .retour-bas{background:var(--card);color:var(--cat,var(--fg));border-color:var(--cat,var(--fg))}
 .retour:not(.retour-bas){position:sticky;top:calc(var(--top-h,0px) + 6px);z-index:15;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+
+/* ===== Timeline du voyage (version 20, Biloute, 20/12/2026) — voir CHANGELOG.md ===== */
+.tl-liste{display:flex;flex-direction:column;gap:12px;position:relative;padding-left:22px}
+.tl-liste::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:2px;background:linear-gradient(#90a4ae,#0288d1,#f9a825,#6a1b9a)}
+.tl-carte{position:relative;text-align:left;border:1px solid #cfd8dc;border-radius:14px;background:#fff;padding:0;overflow:hidden;cursor:pointer;font:inherit;width:100%}
+.tl-carte::before{content:'';position:absolute;left:-21px;top:22px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #78909c;z-index:1}
+.tl-carte.aujourd-hui{outline:3px solid #f9a825;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.tl-carte.aujourd-hui::before{background:#f9a825;border-color:#f57f17}
+.tl-carte.passee{opacity:.55}
+.tl-fond{display:block;height:44px}
+.tl-corps{display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px;color:#263238}
+.tl-jour{font-size:.82em;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#546e7a}
+.tl-resume{font-size:.95em}
+.tl-plus{font-size:.85em;font-weight:700;color:#0277bd}
+.tl-mer .tl-fond,.tl-popup-fond.tl-mer{background:radial-gradient(circle at 15% 120%,rgba(255,255,255,.55) 0 18%,transparent 19%),radial-gradient(circle at 55% 130%,rgba(255,255,255,.4) 0 22%,transparent 23%),radial-gradient(circle at 88% 120%,rgba(255,255,255,.5) 0 16%,transparent 17%),linear-gradient(160deg,#4fc3f7,#0277bd 70%)}
+.tl-desert .tl-fond,.tl-popup-fond.tl-desert{background:radial-gradient(ellipse 90% 70% at 20% 115%,#ffcc80 0 55%,transparent 56%),radial-gradient(ellipse 90% 80% at 85% 120%,#ffb74d 0 55%,transparent 56%),linear-gradient(160deg,#ffe0b2,#fb8c00 75%)}
+.tl-culture .tl-fond,.tl-popup-fond.tl-culture{background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 6px,transparent 6px 22px),linear-gradient(160deg,#ffe082,#c17900 80%)}
+.tl-transport .tl-fond,.tl-popup-fond.tl-transport{background:radial-gradient(ellipse 55% 60% at 25% 90%,rgba(255,255,255,.8) 0 50%,transparent 51%),radial-gradient(ellipse 45% 55% at 75% 95%,rgba(255,255,255,.65) 0 50%,transparent 51%),linear-gradient(160deg,#b0bec5,#546e7a 80%)}
+.tl-hotel .tl-fond,.tl-popup-fond.tl-hotel{background:radial-gradient(circle at 85% 20%,#fff9c4 0 12%,transparent 13%),linear-gradient(160deg,#80cbc4,#00897b 80%)}
+.tl-soiree .tl-fond,.tl-popup-fond.tl-soiree{background:radial-gradient(circle at 18% 35%,#ffecb3 0 5%,transparent 6%),radial-gradient(circle at 48% 22%,#ffe082 0 4%,transparent 5%),radial-gradient(circle at 78% 40%,#ffecb3 0 5%,transparent 6%),linear-gradient(160deg,#7b1fa2,#311b92 85%)}
+.tl-popup{position:fixed;inset:0;background:rgba(38,50,56,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.tl-popup[hidden]{display:none}
+.tl-popup-boite{background:#fff;border-radius:18px 18px 0 0;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+@media(min-width:640px){.tl-popup{align-items:center}.tl-popup-boite{border-radius:18px}}
+.tl-popup-fond{height:84px;position:relative}
+.tl-popup-fermer{position:absolute;top:10px;right:10px;border:0;border-radius:999px;background:rgba(255,255,255,.92);padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.tl-popup-texte{padding:14px 18px 20px;color:#263238}
+.tl-popup-texte h3{margin:2px 0 8px}
+.tl-popup-lien{display:inline-block;margin-top:10px;background:#0277bd;color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:999px}

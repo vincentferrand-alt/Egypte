@@ -50,6 +50,7 @@
   <h2 class="grp grp-outils"><span aria-hidden="true">🧭</span> Rubriques</h2>
   <nav class="tiles" aria-label="Rubriques">
     <a class="tile t-voyage" href="#frise"><span aria-hidden="true">✈️</span><b>Le voyage</b></a>
+    <a class="tile t-voyage" href="#timeline"><span aria-hidden="true">🗓️</span><b>Timeline</b></a>
     <a class="tile t-voyage" href="#todo"><span aria-hidden="true">✅</span><b>À faire</b></a>
     <a class="tile t-voyage" href="#valises"><span aria-hidden="true">🧳</span><b>Valises</b></a>
     <a class="tile t-voyage" href="#documents"><span aria-hidden="true">📄</span><b>Documents</b></a>
@@ -108,6 +109,15 @@
       </ol>
     </div>
   </div>
+  <a class="retour retour-bas" href="#accueil" data-retour>← Retour à l'accueil</a>
+</section>
+
+<!-- TIMELINE (version 20, Biloute, 20/12/2026 — voir CHANGELOG.md) -->
+<section id="timeline" class="cat-voyage">
+  <a class="retour" href="#accueil" data-retour>← Accueil</a>
+  <h2><span class="h2-i" aria-hidden="true">🗓️</span> Timeline du voyage</h2>
+  <p class="sub">Du départ au retour, jour par jour. Touche une étape pour le détail, les horaires, le trajet et le lien web.</p>
+  <div class="tl-liste" id="timeline-etapes"></div>
   <a class="retour retour-bas" href="#accueil" data-retour>← Retour à l'accueil</a>
 </section>
 
@@ -317,6 +327,19 @@
   <a class="retour retour-bas" href="#accueil" data-retour>← Retour à l'accueil</a>
 </section>
 <p id="noresult" class="noresult" hidden>Aucun résultat. Essayez un autre mot : visa, hôtel, Istanbul, valise…</p>
+
+<!-- POP-UP TIMELINE (version 20) -->
+<div class="tl-popup" id="tl-popup" hidden role="dialog" aria-modal="true" aria-labelledby="tl-popup-titre">
+  <div class="tl-popup-boite">
+    <div class="tl-popup-fond" id="tl-popup-fond"><button class="tl-popup-fermer" id="tl-popup-fermer" type="button">✕ Fermer</button></div>
+    <div class="tl-popup-texte">
+      <span class="tl-jour" id="tl-popup-jour"></span>
+      <h3 id="tl-popup-titre"></h3>
+      <div id="tl-popup-corps"></div>
+      <a class="tl-popup-lien" id="tl-popup-lien" href="#" target="_blank" rel="noopener noreferrer">🌐 Voir sur le web</a>
+    </div>
+  </div>
+</div>
 </main>
 <!-- JE SUIS PERDU (fenêtre) -->
 <div class="ov" id="perdu" hidden role="dialog" aria-modal="true" aria-label="Je suis perdu">
@@ -358,7 +381,7 @@
   </div>
 </div>
 
-<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 19 · Planning mis à jour le 20 décembre 2026. Horaires Turkish Airlines vérifiés le 19 décembre : vols à l'heure, sièges ensemble.</footer>
+<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 20 · Timeline ajoutée le 20 décembre 2026 (planning version 19, horaires Turkish vérifiés le 19 décembre).</footer>
 <script src="app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -369,5 +392,6 @@
 <script src="change.js"></script>
 <script src="cherche.js"></script>
 <script src="extras.js"></script>
+<script src="timeline.js"></script>
 </body>
 </html>

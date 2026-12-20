@@ -1,0 +1,70 @@
+# Journal des modifications — site Voyage Égypte
+
+But de ce fichier (demande de Vincent, 20 décembre 2026) : chaque IA qui
+modifie le site (Claude, Biloute ou autre) laisse ici une entrée datée et
+précise, pour que la suivante reparte de là où la précédente s'est arrêtée,
+sans casser ce qui fonctionne. Avant toute modification : lire ce fichier.
+Après toute modification : ajouter une entrée en haut, incrémenter la version
+(pied de page de `index.html` + cache de `sw.js`), vérifier `node --check`
+sur les JS touchés, commit en français, push sur `main`.
+
+Règles permanentes : aucune donnée sensible publiée (pas de codes de
+réservation, téléphone, références, données bancaires ou de santé détaillées
+hors ce qui existe déjà) ; ne pas changer le design global, la navigation ni
+Firebase sans demande explicite de Vincent.
+
+## Version 20 — 20 décembre 2026, par Biloute : timeline du voyage
+
+- Nouvel écran « Timeline » (`#timeline`) + tuile « 🗓️ Timeline » sur
+  l'accueil, après la tuile « Le voyage ». La navigation existante
+  (rubriques, barre « ← Accueil ») est inchangée : la section utilise les
+  mêmes classes `cat-voyage` et `data-retour`.
+- Nouveau fichier `timeline.js` : données des 13 étapes (25/12/2026 →
+  06/01/2027) dans le tableau `ETAPES` en tête du fichier. Chaque étape :
+  `date, jour, titre, type, icone, resume, horaires, lieu, trajet, prix,
+  emporter, infos, lien, lienLabel`. Pour ajouter/modifier une étape,
+  éditer ce tableau uniquement.
+- Types et codes couleurs (CSS pur, aucune image, hors ligne OK), styles
+  ajoutés en fin de `style.css` sous le commentaire « Timeline du voyage » :
+  `mer` bleu vagues, `desert` sable-orange dunes, `culture` doré/ocre,
+  `transport` gris-bleu nuages, `hotel` turquoise, `soiree` violet nuit
+  lanternes. Texte toujours sur fond clair sous le bandeau illustré.
+- Clic sur une carte = pop-up modale (`#tl-popup` dans `index.html`) :
+  horaires, lieu, trajet depuis l'hôtel, prix estimé, à emporter, infos,
+  et bouton lien externe `target="_blank"` (sites officiels ou Google Maps,
+  aucun lien d'affiliation). Fermeture : bouton, clic hors boîte, Échap.
+- Jour en cours mis en évidence automatiquement (comparaison à la date du
+  téléphone), étapes passées grisées.
+- Attention divergence possible : les données timeline sont séparées de
+  l'écran Activités (`extras.js`, clé `egypte2026-activites-v19`). Si le
+  planning change, mettre à jour les deux endroits.
+- `sw.js` : cache `egypte2026-v19` → `egypte2026-v20`, `timeline.js` ajouté
+  à la liste des fichiers mis en cache. Pied de page : « Version 20 ».
+
+## Version 19 — 20 décembre 2026, par Biloute : planning actualisé
+
+- `extras.js` : nouveau planning jour par jour 26/12 → 05/01 (plongées
+  28-29/12 Red Sea Diving College, révision 40 €, total 637 € hors
+  assurance ; Sainte-Catherine retirée, remplacée le 30/12 par cathédrale
+  copte Heavenly + musée Toutankhamon ; gala 31/12 ; Farsha 01/01 ;
+  Ras Mohammed bateau 02/01 sans White Island ; Dahab/Blue Hole/canyon
+  coloré/dromadaire 03/01 ; quad privé coucher de soleil 04/01). Clé de
+  stockage passée en `egypte2026-activites-v19`, anciennes listes Firebase
+  antérieures au 20/12 ignorées pour que la famille voie le nouveau
+  planning ; les parents peuvent toujours modifier ensuite.
+- `index.html` : tampon « Sinai Only » gratuit partout à la place du visa
+  30 USD, transferts confirmés 34 € aller-retour espèces (sans référence),
+  départ hôtel 02:00 le 6/01, late check-out à négocier, pied de page
+  version 19.
+- `sw.js` : cache `egypte2026-v18` → `egypte2026-v19`.
+- Commit local a52a538, push via connecteur GitHub, commit distant a0ed370.
+
+## Version 18 et avant — par Claude
+
+- Site créé et développé avec Claude : accueil en tuiles, rubriques,
+  frise chronologique des vols, activités jour par jour, documents,
+  valises, lexique, convertisseur, espace privé Firebase, fiches urgence
+  (perdu, cherche, hypo), application installable hors ligne.
+- Claude a fait une sauvegarde de la version 18 pour sécuriser
+  l'application : ne pas y toucher, elle sert de point de retour en
+  arrière en cas de problème.
