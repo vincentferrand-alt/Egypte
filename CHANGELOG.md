@@ -13,6 +13,25 @@ réservation, téléphone, références, données bancaires ou de santé détail
 hors ce qui existe déjà) ; ne pas changer le design global, la navigation ni
 Firebase sans demande explicite de Vincent.
 
+## Version 23 — 20 décembre 2026, par Biloute : site 100 % privé (verrou famille)
+
+- Demande explicite de Vincent : tout le site derrière la connexion
+  Google famille, plus seulement l'espace privé.
+- Nouveau `gate.js` : écran de connexion plein écran, comptes autorisés
+  identiques à `firestore.rules` (parents + Aron + Sienna). `index.html`
+  démarre avec `body.verrouille` (en-tête, contenu et pied masqués),
+  `gate.js` déverrouille après authentification Firebase. Compte non
+  autorisé : message explicite, site fermé. Hors ligne : la session
+  Firebase déjà ouverte sur l'appareil déverrouille sans réseau.
+- `style.css` : styles du verrou ajoutés en fin de fichier.
+- `sw.js` : cache `egypte2026-v23`, `gate.js` ajouté aux fichiers cachés.
+  Pied de page : « Version 23 ».
+- Limite assumée et dite à Vincent : le dépôt GitHub Pages reste public,
+  le verrou protège l'accès normal par le lien, pas la lecture des
+  fichiers sources. Aucune donnée sensible ajoutée.
+- Pour revenir en arrière : retirer la classe `verrouille` du body et
+  l'inclusion de `gate.js`, incrémenter version et cache.
+
 ## Version 22 — 20 décembre 2026, par Biloute : lien Drive e-mail du club de plongée
 
 - `timeline.js` : placeholder TODO de la version 21 remplacé par le lien

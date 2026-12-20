@@ -17,7 +17,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="verrouille">
+<div id="gate" role="dialog" aria-modal="true" aria-label="Connexion famille">
+  <div class="gate-carte">
+    <div class="gate-soleil" aria-hidden="true"></div>
+    <h1>Égypte 2026</h1>
+    <p>Site privé de la famille Ferrand.<br>Connecte-toi avec ton compte Google autorisé pour entrer.</p>
+    <button id="gate-login" class="btn" type="button">Se connecter avec Google</button>
+    <p id="gate-msg" class="sub" aria-live="polite">Vérification de la connexion…</p>
+  </div>
+</div>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#accueil"><span class="sun" aria-hidden="true"></span>Égypte 2026</a>
@@ -382,7 +391,7 @@
   </div>
 </div>
 
-<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 22 · Timeline précisée le 20 décembre 2026 (planning version 19, horaires Turkish vérifiés le 19 décembre).</footer>
+<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 23 · Site verrouillé derrière la connexion Google famille le 20 décembre 2026.</footer>
 <script src="app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -394,5 +403,6 @@
 <script src="cherche.js"></script>
 <script src="extras.js"></script>
 <script src="timeline.js"></script>
+<script src="gate.js"></script>
 </body>
 </html>

@@ -326,3 +326,12 @@ a.rappel span:last-child{color:var(--muted);font-size:.88rem}
 .tl-popup-texte{padding:14px 18px 20px;color:#263238}
 .tl-popup-texte h3{margin:2px 0 8px}
 .tl-popup-lien{display:inline-block;margin-top:10px;background:#0277bd;color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:999px}
+
+/* Version 23 : verrou familial */
+body.verrouille header.top, body.verrouille main, body.verrouille footer.foot { display:none !important; }
+#gate { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:24px; background:linear-gradient(160deg,#0d7f86,#083f4d); }
+body:not(.verrouille) #gate { display:none; }
+.gate-carte { background:#fff; color:#123; border-radius:20px; padding:32px 28px; max-width:380px; width:100%; text-align:center; box-shadow:0 18px 50px rgba(0,0,0,.35); }
+.gate-carte h1 { margin:10px 0 8px; }
+.gate-soleil { width:64px; height:64px; margin:0 auto; border-radius:50%; background:radial-gradient(circle at 35% 35%, #ffd97a, #f2a541); }
+#gate-login { margin:14px 0 6px; font-size:1.05rem; padding:12px 20px; }
