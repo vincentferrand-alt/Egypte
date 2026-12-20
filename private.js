@@ -171,35 +171,76 @@
     if(d.dataset.confirm !== '1'){ d.dataset.confirm = '1'; d.textContent = 'Confirmer ?'; setTimeout(function(){ d.dataset.confirm=''; d.textContent='Supprimer'; }, 4000); return; }
     (grp[d.dataset.del] || []).forEach(function(id){ db.collection('voyage').doc(id).delete().catch(function(e){ phMsg.textContent = 'Erreur : ' + e.message; }); });
   });
+  // Réduit une image (canvas) en JPEG de moins de ~900 Ko (limite d'un document Firestore)
+  function compresser(c){
+    var q = 0.8, url = c.toDataURL('image/jpeg', q);
+    while(url.length > 900000 && q > 0.3){ q -= 0.1; url = c.toDataURL('image/jpeg', q); }
+    return url.length > 900000 ? null : url;
+  }
+  function blanc(c){ var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); return x; }
   function shrink(file, cb){
     var fr = new FileReader();
     fr.onload = function(){ var im = new Image(); im.onload = function(){
       var max = 1600, w = im.width, h = im.height, k = Math.min(1, max / Math.max(w, h));
       var c = document.createElement('canvas'); c.width = Math.round(w*k); c.height = Math.round(h*k);
-      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      var q = 0.8, url = c.toDataURL('image/jpeg', q);
-      while(url.length > 900000 && q > 0.3){ q -= 0.1; url = c.toDataURL('image/jpeg', q); }
-      cb(url.length > 900000 ? null : url);
+      blanc(c).drawImage(im, 0, 0, c.width, c.height);
+      cb(compresser(c));
     }; im.onerror = function(){ cb(null); }; im.src = fr.result; };
     fr.readAsDataURL(file);
   }
+  // PDF : chaque page devient une image (pdf.js chargé seulement au besoin)
+  var pdfjsPret = null;
+  function chargerPdfjs(){
+    if(pdfjsPret) return pdfjsPret;
+    pdfjsPret = new Promise(function(ok, ko){
+      if(window.pdfjsLib) return ok(window.pdfjsLib);
+      var sc = document.createElement('script'); sc.src = 'vendor/pdfjs/pdf.min.js';
+      sc.onload = function(){ window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js'; ok(window.pdfjsLib); };
+      sc.onerror = function(){ pdfjsPret = null; ko(new Error('Lecteur PDF indisponible (connexion internet nécessaire).')); };
+      document.head.appendChild(sc);
+    });
+    return pdfjsPret;
+  }
+  function pagesPdf(file, maxPages){
+    return chargerPdfjs().then(function(lib){ return file.arrayBuffer().then(function(buf){ return lib.getDocument({data: buf}).promise; }); })
+      .then(function(pdf){
+        var n = Math.min(pdf.numPages, maxPages), out = [], chaine = Promise.resolve();
+        for(var i = 1; i <= n; i++){ (function(i){ chaine = chaine.then(function(){ return pdf.getPage(i).then(function(pg){
+          var v0 = pg.getViewport({scale: 1}), k = 1600 / Math.max(v0.width, v0.height), v = pg.getViewport({scale: k});
+          var c = document.createElement('canvas'); c.width = Math.round(v.width); c.height = Math.round(v.height);
+          return pg.render({canvasContext: blanc(c), viewport: v}).promise.then(function(){ out.push(compresser(c)); });
+        }); }); })(i); }
+        return chaine.then(function(){ return {pages: out, total: pdf.numPages}; });
+      });
+  }
+  function imageVersUrl(f){ return new Promise(function(ok){ shrink(f, ok); }); }
+  var MAXP = 10;
   document.querySelector('#ph-file').addEventListener('change', function(e){
     var files = Array.prototype.slice.call(e.target.files || []); e.target.value = ''; if(!files.length) return;
-    if(files.length > 6){ phMsg.textContent = '6 photos au maximum par document.'; return; }
     var t = document.querySelector('#ph-titre').value.trim() || files[0].name.replace(/\.[^.]+$/, '');
-    var cat = document.querySelector('#ph-cat').value, base = Date.now(), groupe = 'g' + base, faits = 0, erreur = false;
-    var faces = files.length === 2 ? ['Recto', 'Verso'] : files.map(function(f, i){ return 'Page ' + (i + 1); });
-    phMsg.textContent = 'Préparation de ' + files.length + ' photo' + (files.length > 1 ? 's' : '') + '…';
-    files.forEach(function(f, i){
-      shrink(f, function(url){
-        if(!url){ erreur = true; phMsg.textContent = 'Image illisible ou trop grande : ' + f.name; return; }
-        var doc = {titre: t, cat: cat, img: url, ajout: new Date().toISOString(), groupe: groupe, ordre: i};
-        if(files.length > 1) doc.face = faces[i];
-        db.collection('voyage').doc('photo-' + base + '-' + i).set(doc)
-          .then(function(){ faits++; if(faits === files.length && !erreur){ phMsg.textContent = files.length > 1 ? files.length + ' photos ajoutées dans « ' + t + ' ».' : 'Photo ajoutée.'; document.querySelector('#ph-titre').value = ''; } })
-          .catch(function(e){ phMsg.textContent = e.code === 'permission-denied' ? 'Seuls les parents peuvent ajouter des photos.' : 'Erreur : ' + e.message; });
-      });
+    var cat = document.querySelector('#ph-cat').value, base = Date.now(), groupe = 'g' + base, coupe = false;
+    phMsg.textContent = 'Préparation…';
+    // Chaque fichier donne une ou plusieurs images, dans l'ordre choisi
+    var etapes = files.map(function(f){
+      var pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+      return pdf ? pagesPdf(f, MAXP).then(function(r){ if(r.total > MAXP) coupe = true; return r.pages; })
+                 : imageVersUrl(f).then(function(u){ return [u]; });
     });
+    Promise.all(etapes).then(function(listes){
+      var urls = [].concat.apply([], listes);
+      if(urls.some(function(u){ return !u; })) throw new Error('Une page ou une image est illisible ou trop lourde.');
+      if(urls.length > MAXP){ urls = urls.slice(0, MAXP); coupe = true; }
+      var faces = urls.length === 2 && files.length === 2 ? ['Recto', 'Verso'] : urls.map(function(u, i){ return 'Page ' + (i + 1); });
+      phMsg.textContent = 'Envoi de ' + urls.length + ' image' + (urls.length > 1 ? 's' : '') + '…';
+      return Promise.all(urls.map(function(u, i){
+        var doc = {titre: t, cat: cat, img: u, ajout: new Date().toISOString(), groupe: groupe, ordre: i};
+        if(urls.length > 1) doc.face = faces[i];
+        return db.collection('voyage').doc('photo-' + base + '-' + i).set(doc);
+      })).then(function(){
+        phMsg.textContent = (urls.length > 1 ? urls.length + ' pages ajoutées dans « ' + t + ' ».' : 'Document ajouté.') + (coupe ? ' Seules les ' + MAXP + ' premières pages ont été gardées.' : '');
+        document.querySelector('#ph-titre').value = '';
+      });
+    }).catch(function(e){ phMsg.textContent = e && e.code === 'permission-denied' ? 'Seuls les parents peuvent ajouter des documents.' : 'Erreur : ' + (e && e.message || e); });
   });
   function startPhotos(){
     phBox.hidden = false; phAdd.hidden = !editable; depBox.hidden = !editable; depAdd.hidden = !editable;

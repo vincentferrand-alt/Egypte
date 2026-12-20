@@ -269,16 +269,16 @@
     <div id="dep-liste"></div>
   </div>
   <div id="prive-photos" hidden>
-    <h3>Photos des papiers</h3>
+    <h3>Photos et PDF des papiers</h3>
     <p class="sub">Copies de secours, à montrer en cas de besoin. Les originaux restent obligatoires.</p>
     <div class="pv-add" id="ph-add" hidden>
-      <p class="sub ph-aide">Recto et verso : choisis les 2 photos en même temps (appui long sur la 1re, puis touche la 2e). Elles sont rangées ensemble, recto d'abord.</p>
+      <p class="sub ph-aide">Photos ou PDF. Recto et verso : choisis les 2 photos en même temps (appui long sur la 1re, puis touche la 2e). Un PDF de plusieurs pages est rangé en un seul document (10 pages au plus).</p>
       <label for="ph-cat" class="sr">Type de document</label>
       <select id="ph-cat"><option value="passeport">Passeport</option><option value="cni">CNI</option><option value="avion">Documents d'avion</option><option value="plongee">Plongée</option><option value="activite">Activités</option><option value="divers">Captures diverses</option></select>
       <label for="ph-titre" class="sr">Nom de la photo</label>
       <input id="ph-titre" type="text" placeholder="Ex. : CNI Aron">
-      <label class="btn" for="ph-file">Ajouter des photos</label>
-      <input id="ph-file" type="file" accept="image/*" multiple class="sr">
+      <label class="btn" for="ph-file">Ajouter photos ou PDF</label>
+      <input id="ph-file" type="file" accept="image/*,application/pdf,.pdf" multiple class="sr">
       <span id="ph-msg" class="sub" aria-live="polite"></span>
     </div>
     <div id="ph-grid"></div>
@@ -337,7 +337,7 @@
   </div>
 </div>
 
-<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 15 · Guide préparé le 3 décembre 2026. Vérifiez les horaires dans l'appli Turkish Airlines la semaine du départ.</footer>
+<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 16 · Guide préparé le 3 décembre 2026. Vérifiez les horaires dans l'appli Turkish Airlines la semaine du départ.</footer>
 <script src="app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
