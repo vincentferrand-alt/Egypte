@@ -13,6 +13,23 @@ réservation, téléphone, références, données bancaires ou de santé détail
 hors ce qui existe déjà) ; ne pas changer le design global, la navigation ni
 Firebase sans demande explicite de Vincent.
 
+## Version 25 — 20 décembre 2026, par Biloute : assurance BoursoBank
+
+- Vincent a obtenu l'attestation d'assistance et d'assurance de sa carte
+  BoursoBank Visa Premier (Chubb, e-mail du 20 décembre 2026). PDF déposé
+  par Biloute dans le dossier Drive « Egypte 2026 ».
+- `index.html` : rubrique Documents, l'attestation passe de « À obtenir »
+  à un lien Drive ; carte « En cas de problème » complétée avec le numéro
+  d'assistance sinistres voyages +33 1 70 39 12 17 (7 j/7, 24 h/24),
+  les garanties principales fournies par Vincent (médical 155 000 €,
+  rapatriement frais réels, annulation 5 000 €, bagages, responsabilité
+  civile) et le lien vers le PDF.
+- Dépôt du PDF dans l'espace privé de l'application (galerie documents) :
+  nécessite la connexion Google de Vincent dans l'application, à faire
+  par lui ou via navigateur connecté, les règles Firebase n'autorisant
+  que les parents.
+- `sw.js` : cache `egypte2026-v25`. Pied de page : « Version 25 ».
+
 ## Version 24 — 20 décembre 2026, par Biloute : météo air + mer et anti-sortie
 
 - Demandes explicites de Vincent, validées avant code.
