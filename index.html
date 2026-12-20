@@ -50,6 +50,7 @@
     <div class="countdown" id="countdown"><span class="cd-n">–</span><span class="cd-l">jours avant le départ</span></div>
     <div class="rappels" id="rappels" aria-live="polite"></div>
   </div>
+  <a id="meteo-carte" href="#meteo" aria-label="Météo à Charm el-Cheikh, voir le détail"><span id="meteo-resume">🌤️ Météo à Charm el-Cheikh : chargement…</span><small id="meteo-maj"></small></a>
   <h2 class="grp grp-urgence"><span aria-hidden="true">🚨</span> Urgences</h2>
   <div class="grp-grid">
   <a class="sos" href="#perdu"><span class="sos-i" aria-hidden="true">🆘</span><span><b>Je suis perdu</b><small>Aron · Sienna : ta fiche à montrer à un adulte</small></span></a>
@@ -72,6 +73,18 @@
     <a class="tile t-prive" href="#prive"><span aria-hidden="true">🔒</span><b>Papiers et espace privé</b></a>
     <a class="tile t-voyage" href="#app" id="tile-app"><span aria-hidden="true">📲</span><b>Installer l'appli</b></a>
   </nav>
+</section>
+
+<!-- METEO -->
+<section id="meteo" class="cat-place">
+  <a class="retour" href="#accueil" data-retour>← Accueil</a>
+  <h2><span class="h2-i" aria-hidden="true">🌤️</span> Météo à Charm el-Cheikh</h2>
+  <p class="lede" id="meteo-actuel">Chargement de la météo…</p>
+  <h3>Prochaines 24 heures</h3>
+  <div id="meteo-heures" class="meteo-heures"></div>
+  <h3>Prochains jours</h3>
+  <div id="meteo-jours"></div>
+  <p class="sub" id="meteo-source"></p>
 </section>
 
 <!-- FRISE -->
@@ -391,7 +404,15 @@
   </div>
 </div>
 
-<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 23 · Site verrouillé derrière la connexion Google famille le 20 décembre 2026.</footer>
+<div id="quitter" hidden role="dialog" aria-modal="true" aria-label="Quitter l'application">
+  <div class="gate-carte">
+    <h2>Quitter l'application ?</h2>
+    <p>Tu es à l'accueil. Tu veux vraiment sortir du guide Égypte ?</p>
+    <div class="quitter-btns"><button id="quitter-rester" class="btn" type="button">Rester</button><button id="quitter-oui" class="btn ghost" type="button">Quitter</button></div>
+    <p id="quitter-msg" class="sub" aria-live="polite"></p>
+  </div>
+</div>
+<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 24 · Météo air et mer + confirmation avant de quitter, 20 décembre 2026.</footer>
 <script src="app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -404,5 +425,7 @@
 <script src="extras.js"></script>
 <script src="timeline.js"></script>
 <script src="gate.js"></script>
+<script src="meteo.js"></script>
+<script src="retour.js"></script>
 </body>
 </html>

@@ -13,6 +13,25 @@ réservation, téléphone, références, données bancaires ou de santé détail
 hors ce qui existe déjà) ; ne pas changer le design global, la navigation ni
 Firebase sans demande explicite de Vincent.
 
+## Version 24 — 20 décembre 2026, par Biloute : météo air + mer et anti-sortie
+
+- Demandes explicites de Vincent, validées avant code.
+- Météo : carte sur l'accueil (`#meteo-carte`) air, mer, vent, coucher de
+  soleil à Charm el-Cheikh ; nouvel écran `#meteo` avec 24 h heure par
+  heure puis jours matin/après-midi/soirée sur 14 jours. Source
+  Open-Meteo sans clé (`meteo.js`, coordonnées 27.9158/34.3299, fuseau
+  Africa/Cairo), rafraîchissement 30 min, dernière météo gardée en
+  localStorage pour l'hors-ligne avec heure de mise à jour affichée.
+- Anti-sortie : `retour.js` pose un état garde dans l'historique ; à
+  l'accueil, le geste retour ouvre la fenêtre `#quitter`
+  (« Quitter l'application ? » Rester / Quitter) au lieu de fermer.
+  Dans les rubriques, le retour vers l'accueil est inchangé. Limite :
+  `window.close()` ne ferme pas toujours une PWA Android, message de
+  repli affiché dans ce cas ; iPhone peu concerné par le geste de bord.
+- `style.css` : styles météo et fenêtre quitter en fin de fichier.
+- `sw.js` : cache `egypte2026-v24`, `meteo.js` et `retour.js` cachés.
+  Pied de page : « Version 24 ».
+
 ## Version 23 — 20 décembre 2026, par Biloute : site 100 % privé (verrou famille)
 
 - Demande explicite de Vincent : tout le site derrière la connexion
