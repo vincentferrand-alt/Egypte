@@ -27,7 +27,10 @@ Firebase sans demande explicite de Vincent.
   droite et bien visible à côté de la pyramide, au lieu d'être centré
   derrière son sommet. Même palette turquoise/sable/mer.
 - `sw.js` : cache `egypte2026-v26`. Pied de page : « Version 26 ».
-  Note : l'icône sur l'écran d'accueil du téléphone peut demander une
+  Nouveau `icons/icon.svg` (soleil décalé) référencé en premier dans le
+  manifest et en favicon ; les PNG redessinés n'ont pas pu être poussés
+  par l'outil texte, ils restent l'ancien logo en secours. Note :
+  l'icône sur l'écran d'accueil du téléphone peut demander une
   réinstallation de l'application pour se mettre à jour.
 
 ## Version 25 — 20 décembre 2026, par Biloute : assurance BoursoBank
