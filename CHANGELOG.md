@@ -13,6 +13,16 @@ réservation, téléphone, références, données bancaires ou de santé détail
 hors ce qui existe déjà) ; ne pas changer le design global, la navigation ni
 Firebase sans demande explicite de Vincent.
 
+## Version 22 — 20 décembre 2026, par Biloute : lien Drive e-mail du club de plongée
+
+- `timeline.js` : placeholder TODO de la version 21 remplacé par le lien
+  « 📧 E-mail du club de plongée (Drive) » dans les pop-ups plongée des
+  28 et 29/12 (fichier déposé dans le dossier Drive « Egypte 2026 » de
+  Vincent, ouverture en nouvel onglet). Le lien interne vers les
+  certificats médicaux scannés (`#prive`) est conservé sur les deux jours.
+- `sw.js` : cache `egypte2026-v21` → `egypte2026-v22`. Pied de page :
+  « Version 22 ». Rien d'autre ne change.
+
 ## Version 21 — 20 décembre 2026, par Biloute : précisions timeline demandées par Vincent
 
 - `timeline.js` : chaque étape peut maintenant porter un champ optionnel

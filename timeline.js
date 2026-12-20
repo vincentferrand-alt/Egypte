@@ -1,5 +1,6 @@
 /* Timeline du voyage (version 20, ajoutée par Biloute le 20 décembre 2026 ;
-   version 21 le même jour : précisions demandées par Vincent, voir CHANGELOG.md).
+   version 21 le même jour : précisions demandées par Vincent ;
+   version 22 le même jour : lien Drive e-mail du club de plongée, voir CHANGELOG.md).
    Voir CHANGELOG.md à la racine du dépôt pour l'historique complet des
    modifications (Claude et Biloute) et comment ajouter une étape.
    Données séparées de l'écran Activités (extras.js) : si le planning change,
@@ -36,8 +37,7 @@
      emporter:'Certificats médicaux, carte Niveau 1 et carnet de plongée, maillots, serviettes',
      infos:'Moniteur francophone. Acompte e-learning 85 € non remboursable, inscription en attente. Assurance plongée possible sur place 8 €/personne/jour.',
      lien:'https://redseacollege.com', lienLabel:'Red Sea Diving College',
-     /* TODO Vincent/Biloute : ajouter ici le lien Google Drive « E-mail du club de plongée » dès que le document est déposé (URL absente le 20/12/2026). */
-     liens:[['📄 Certificats médicaux scannés (espace privé, catégorie Plongée)','#prive']]},
+     liens:[['📧 E-mail du club de plongée (Drive)','https://drive.google.com/file/d/1q8_F7Oiom0QsIGrq10wupW2L5_sPiKy-/view'],['📄 Certificats médicaux scannés (espace privé, catégorie Plongée)','#prive']]},
     {date:'2026-12-29', jour:'Mar. 29 déc.', titre:'Plongée jour 2 en bateau', type:'mer', icone:'⛵',
      resume:'Vincent termine le PADI Advanced : 3 plongées depuis le bateau, dont la profonde.',
      horaires:'Sortie bateau journée', lieu:'Baie de Naama et sites bateau',
@@ -45,7 +45,7 @@
      emporter:'Crème solaire, coupe-vent pour le bateau, eau',
      infos:'Certification Advanced : plongée jusqu\u2019à 30 m dans le monde entier.',
      lien:'https://redseacollege.com', lienLabel:'Red Sea Diving College',
-     liens:[['📄 Certificats médicaux scannés (espace privé, catégorie Plongée)','#prive']]},
+     liens:[['📧 E-mail du club de plongée (Drive)','https://drive.google.com/file/d/1q8_F7Oiom0QsIGrq10wupW2L5_sPiKy-/view'],['📄 Certificats médicaux scannés (espace privé, catégorie Plongée)','#prive']]},
     {date:'2026-12-30', jour:'Mer. 30 déc.', titre:'Cathédrale copte et musée Toutankhamon', type:'culture', icone:'⛪',
      resume:'Matinée culturelle douce à Sharm, après-midi hôtel et récif.',
      horaires:'Sortie ~09h30-13h', lieu:'Cathédrale Heavenly, puis King Tut Museum à Naama Bay',
