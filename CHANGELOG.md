@@ -13,6 +13,36 @@ réservation, téléphone, références, données bancaires ou de santé détail
 hors ce qui existe déjà) ; ne pas changer le design global, la navigation ni
 Firebase sans demande explicite de Vincent.
 
+## Version 21 — 20 décembre 2026, par Biloute : précisions timeline demandées par Vincent
+
+- `timeline.js` : chaque étape peut maintenant porter un champ optionnel
+  `liens` (tableau de paires [libellé, URL]) affiché en boutons
+  supplémentaires dans la pop-up ; les liens internes (`#...`) ferment la
+  pop-up, les externes s'ouvrent en nouvel onglet. Conteneur
+  `#tl-popup-liens` ajouté dans `index.html`.
+- Arrivée 26/12 : WhatsApp public du prestataire transfert ajouté
+  (+20 120 290 5255, lien wa.me), sans référence de réservation.
+- 27/12 : déroulé corrigé, snorkeling récif fin de matinée/début
+  d'après-midi (coucher de soleil ~16h50), taxi 16h30-17h, ~15 min,
+  Old Market et mosquée illuminée en soirée.
+- Plongée 28 et 29/12 : lien interne vers les certificats médicaux
+  scannés, qui vivent dans l'espace privé Firebase (`#prive`, galerie
+  photos, catégorie « Plongée » de `private.js`) : aucun document exposé
+  davantage. TODO : ajouter le lien Google Drive « E-mail du club de
+  plongée » dès que le document est déposé (placeholder commenté dans
+  `timeline.js`, URL absente au 20/12/2026).
+- Farsha 01/01 : moins de 16 ans interdits à l'étage inférieur
+  (terrasses adultes), famille à l'étage supérieur avec vue d'ensemble ;
+  pas de réservation, ticket numéroté, arriver vers 16h.
+- Ras Mohammed 02/01, Dahab/Blue Hole 03/01, quad 04/01 : liens
+  GetYourGuide vérifiés le 20/12/2026 avec prix famille et verdict
+  local vs GetYourGuide dans les pop-ups (local recommandé dans les
+  trois cas, sauf option Salama sans Blue Hole à 51,46 €).
+- Départ 25/12 : avertissement drone interdit en Égypte sans autorisation
+  du ministère de la Défense, confiscation, ne pas emporter le DJI.
+- `sw.js` : cache `egypte2026-v20` → `egypte2026-v21`. Pied de page :
+  « Version 21 ».
+
 ## Version 20 — 20 décembre 2026, par Biloute : timeline du voyage
 
 - Nouvel écran « Timeline » (`#timeline`) + tuile « 🗓️ Timeline » sur
