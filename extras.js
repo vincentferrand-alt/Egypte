@@ -23,15 +23,17 @@
     ['2027-01-06', '2027-01-06', 'Retour', 'Vol à 04:55, correspondance de 7 h à Istanbul, arrivée à Marseille à 17:15.']
   ];
   var jour = function(d){ return d.toLocaleDateString('sv-SE', {timeZone: 'Europe/Paris'}); };
+  // Les 2 prochaines choses : rappels en cours ou à venir, et activités prévues (modifiables)
   function rappels(){
     var box = document.querySelector('#rappels'); if(!box) return;
     var auj = jour(new Date());
-    var now = R.filter(function(r){ return r[0] <= auj && auj <= r[1]; });
-    var next = R.filter(function(r){ return r[0] > auj; }).slice(0, now.length ? 1 : 2);
-    var html = '';
-    if(now.length) html += now.map(function(r){ return '<article class="item rappel"><span class="k">À faire maintenant</span><b>' + esc(r[2]) + '</b><span>' + esc(r[3]) + '</span></article>'; }).join('');
-    html += next.map(function(r){ var d = new Date(r[0] + 'T12:00:00'); return '<article class="item rappel bientot"><span class="k">À partir du ' + d.toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'}) + '</span><b>' + esc(r[2]) + '</b><span>' + esc(r[3]) + '</span></article>'; }).join('');
-    box.innerHTML = html;
+    var evts = R.map(function(r){ return {debut: r[0], fin: r[1], titre: r[2], detail: r[3]}; });
+    if(typeof acts !== 'undefined' && acts) acts.forEach(function(a){ evts.push({debut: a.date, fin: a.date, titre: a.titre, detail: a.emporter ? 'À emporter : ' + a.emporter : a.texte, act: true}); });
+    var deux = evts.filter(function(e){ return e.fin >= auj; })
+      .sort(function(x, y){ var dx = x.debut < auj ? auj : x.debut, dy = y.debut < auj ? auj : y.debut; return dx < dy ? -1 : dx > dy ? 1 : (x.act ? 1 : -1); }).slice(0, 2);
+    box.innerHTML = '<p class="rappels-t">📅 Les 2 prochaines choses</p>' + (deux.length ? deux.map(function(e){
+      var quand = e.debut <= auj ? (e.fin === e.debut ? 'Aujourd\'hui' : 'En ce moment') : new Date(e.debut + 'T12:00:00').toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'});
+      return '<a class="rappel' + (e.debut <= auj ? '' : ' bientot') + '" href="' + (e.act ? '#activites' : '#todo') + '"><span class="k">' + quand + '</span><b>' + esc(e.titre) + '</b><span>' + esc(e.detail) + '</span></a>'; }).join('') : '<p class="sub">Bon retour !</p>');
   }
   rappels(); setInterval(rappels, 3600000);
 
@@ -105,7 +107,7 @@
     actMsg.textContent = 'Enregistrement…';
     window.EGYPTE_SAVE('activites', {liste: liste, maj: new Date().toISOString()})
       .then(function(){ actMsg.textContent = 'Enregistré.'; }).catch(function(e){ actMsg.textContent = e.code === 'permission-denied' ? 'Seuls les parents peuvent modifier.' : 'Erreur : ' + e.message; });
-    acts = liste; editId = null; try { localStorage.setItem(AKEY, JSON.stringify(acts)); } catch(e){} renderActs();
+    acts = liste; editId = null; try { localStorage.setItem(AKEY, JSON.stringify(acts)); } catch(e){} renderActs(); rappels();
   }
   document.querySelector('#act-add').addEventListener('click', function(){ editId = 'new' + Date.now(); renderActs(); var i = actListe.querySelector('[name=titre]'); if(i) i.focus(); });
   actListe.addEventListener('click', function(e){
@@ -120,9 +122,9 @@
     var a = {id: id.indexOf('new') === 0 ? 'a' + Date.now() : id, date: f.date.value, titre: f.titre.value.trim(), texte: f.texte.value.trim(), emporter: f.emporter.value.trim()};
     enregistrer(acts.filter(function(x){ return x.id !== id; }).concat([a]));
   });
-  window.addEventListener('prive-activites', function(ev){ var d = ev.detail || {}; if(d.liste && !editId){ acts = d.liste; try { localStorage.setItem(AKEY, JSON.stringify(acts)); } catch(e){} renderActs(); } });
+  window.addEventListener('prive-activites', function(ev){ var d = ev.detail || {}; if(d.liste && !editId){ acts = d.liste; try { localStorage.setItem(AKEY, JSON.stringify(acts)); } catch(e){} renderActs(); rappels(); } });
   window.addEventListener('prive-data', function(){ setTimeout(renderActs, 0); });
-  renderActs();
+  renderActs(); rappels();
 
   // ---------- Lexique parlé ----------
   var LX = [

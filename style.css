@@ -267,3 +267,33 @@ section[class^="cat-"] .item.alert,section[class^="cat-"] .lx{border-top-width:3
 .ph-navs{display:flex;gap:10px;justify-content:center}
 .ph-nav[hidden]{display:none}
 .ph-navs .btn{justify-self:auto}
+/* ---- Navigation par rubriques (option A) ---- */
+main>section{display:none}
+main>section.actif{display:grid}
+html.recherche main>section{display:grid}
+html.recherche main>section#accueil{display:none}
+html.recherche .retour{display:none}
+.retour{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:1.1rem;color:#fff;background:var(--cat,var(--fg));border-radius:12px;padding:14px 16px;min-height:52px}
+.retour:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.retour-bas{margin-top:12px;justify-content:center;background:var(--card);color:var(--cat,var(--fg));border:2px solid var(--cat,var(--fg))}
+main{gap:0}
+.tete{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tete .countdown{margin:0}
+.rappels{display:grid;gap:6px;margin:0}
+.rappels-t{margin:4px 0 0;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+a.rappel{text-decoration:none;color:var(--fg);display:grid;gap:1px;padding:8px 12px;border-radius:10px;background:var(--sand-soft);border-left:4px solid var(--sand)}
+a.rappel.bientot{background:var(--bg)}
+a.rappel .k{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sand);font-weight:800}
+a.rappel span:last-child{color:var(--muted);font-size:.88rem}
+.tiles{grid-template-columns:repeat(2,1fr)}
+@media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--tc);border-color:var(--tc);min-height:92px;align-content:space-between}
+.tile b{color:#fff;font-size:1rem}
+.tile span{font-size:1.9rem}
+.voyage-titre{font-size:1.3rem;font-weight:800;margin:0}
+.t-voyage{--tb:#1f5fa8}.t-place{--tb:#2e7d4f}.t-sante{--tb:#b26a00}.t-prive{--tb:#6a3fa0}
+.tile{background:var(--tb);border-color:var(--tb)}
+.cat-voyage{--catbg:#1f5fa8}.cat-place{--catbg:#2e7d4f}.cat-sante{--catbg:#b26a00}.cat-prive{--catbg:#6a3fa0}
+.retour{background:var(--catbg,#14232a)}
+.retour-bas{background:var(--card);color:var(--cat,var(--fg));border-color:var(--cat,var(--fg))}
+.retour:not(.retour-bas){position:sticky;top:calc(var(--top-h,0px) + 6px);z-index:15;box-shadow:0 3px 8px rgba(0,0,0,.15)}

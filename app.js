@@ -49,6 +49,7 @@
   function run(){
     clearMarks();
     var term = norm(q.value.trim());
+    document.documentElement.classList.toggle('recherche', !!term);
     if(!term){ items.forEach(function(el){ el.classList.remove('hide'); }); sections.forEach(function(s){ s.classList.remove('hide'); s.querySelectorAll('h3').forEach(function(h){h.classList.remove('hide');}); }); count.textContent=''; none.hidden = true; return; }
     var hits = 0;
     items.forEach(function(el){ var ok = el._txt.indexOf(term) >= 0; el.classList.toggle('hide', !ok); if(ok){ hits++; markIn(el, term); } });
@@ -63,18 +64,11 @@
   q.addEventListener('input', run);
   document.addEventListener('keydown', function(e){ if(e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); } if(e.key === 'Escape' && document.activeElement === q){ q.value=''; run(); } });
 
-  // Onglet actif
-  var links = document.querySelectorAll('.tabs a');
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); }); } }); }, {rootMargin:'-40% 0px -55% 0px'});
-    sections.forEach(function(s){ io.observe(s); });
-  }
-
   // Application installée ? (écran d'accueil Android ou iPhone)
   var installee = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: minimal-ui)').matches)) || navigator.standalone === true;
   if(installee){
     document.documentElement.classList.add('installee');
-    var sApp = document.querySelector('#app'), tApp = document.querySelector('#tab-app');
+    var sApp = document.querySelector('#app'), tApp = document.querySelector('#tile-app');
     if(sApp) sApp.remove(); if(tApp) tApp.remove();
   }
 
@@ -112,28 +106,53 @@
   // Fenêtres « Je suis perdu » et convertisseur : s'ouvrent par un lien (#perdu, #change),
   // se ferment avec ✕ ou le bouton retour du téléphone. Pas de vrai plein écran : la barre Android reste.
   var ovs = Array.prototype.slice.call(document.querySelectorAll('.ov'));
+  // Rubriques : une seule section affichée à la fois (#accueil par défaut). Les fenêtres (#perdu, #change…) se posent par-dessus.
+  var pages = Array.prototype.slice.call(document.querySelectorAll('main > section'));
+  var estPage = function(id){ return pages.some(function(p){ return p.id === id; }); };
+  var estOv = function(id){ return ovs.some(function(o){ return o.id === id; }); };
+  var pageActive = null;
+  // Hauteur de l'en-tête, pour que la barre « ← Accueil » reste collée juste dessous
+  function hTop(){ var t = document.querySelector('.top'); if(t) document.documentElement.style.setProperty('--top-h', t.offsetHeight + 'px'); }
+  hTop(); window.addEventListener('resize', hTop);
+  function montrerPage(id){
+    if(!estPage(id)) id = 'accueil';
+    if(id === pageActive) return;
+    pageActive = id;
+    pages.forEach(function(p){ p.classList.toggle('actif', p.id === id); });
+    document.documentElement.classList.toggle('sur-accueil', id === 'accueil');
+    window.scrollTo(0, 0);
+  }
   function syncOv(){
     var id = location.hash.slice(1), any = false;
     ovs.forEach(function(o){ var on = o.id === id; if(on && o.hidden){ o.hidden = false; o.dispatchEvent(new Event('ov-open')); var b = o.querySelector('.ov-body'); if(b) b.scrollTop = 0; } else if(!on) o.hidden = true; any = any || on; });
     document.documentElement.classList.toggle('ov-ouvert', any);
+    if(!estOv(id)) montrerPage(id || 'accueil'); else if(!pageActive) montrerPage('accueil');
   }
-  ovs.forEach(function(o){ o.querySelector('[data-close]').addEventListener('click', function(){
-    if(history.state && history.state.ov) history.back(); else { history.replaceState(null, '', '#accueil'); syncOv(); }
-  }); });
+  function retourAccueil(){
+    if(history.state && (history.state.ov || history.state.page)) history.back();
+    else { history.replaceState(null, '', '#accueil'); syncOv(); }
+  }
+  ovs.forEach(function(o){ o.querySelector('[data-close]').addEventListener('click', retourAccueil); });
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
+    if(a.hasAttribute('data-retour')){ e.preventDefault(); retourAccueil(); return; }
     var id = a.getAttribute('href').slice(1);
-    if(ovs.some(function(o){ return o.id === id; })){ e.preventDefault(); if(location.hash !== '#' + id){ history.pushState({ov: id}, '', '#' + id); } syncOv(); }
+    if(estOv(id) || (estPage(id) && id !== 'accueil')){
+      e.preventDefault();
+      // Recherche en cours : on l'efface pour afficher la rubrique normalement
+      if(q.value){ q.value = ''; run(); }
+      if(location.hash !== '#' + id){ history.pushState(estOv(id) ? {ov: id} : {page: id}, '', '#' + id); }
+      syncOv();
+    }
   });
   window.addEventListener('popstate', syncOv);
   window.addEventListener('hashchange', syncOv);
   document.addEventListener('DOMContentLoaded', function(){
-    // Ouvert directement sur #perdu : on garde une page derrière pour que « retour » ferme la fenêtre
+    // Ouvert directement sur une rubrique ou une fenêtre : on garde l'accueil derrière pour que « retour » y ramène
     var id = location.hash.slice(1);
-    if(ovs.some(function(o){ return o.id === id; })){ history.replaceState(null, '', '#accueil'); history.pushState({ov: id}, '', '#' + id); }
+    if(estOv(id) || (estPage(id) && id !== 'accueil')){ history.replaceState(null, '', '#accueil'); history.pushState(estOv(id) ? {ov: id} : {page: id}, '', '#' + id); }
     syncOv();
   });
-
 
   // Lecture à voix haute des fiches (🔊 Lire) : voix de la langue affichée
   window.parler = function(texte, lang, fin){
