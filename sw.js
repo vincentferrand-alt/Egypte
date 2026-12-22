@@ -1,7 +1,12 @@
-/* Version 22 (Biloute, 20/12/2026) : cache v22, lien Drive e-mail club de plongée. Voir CHANGELOG.md. */
-const CACHE = 'egypte2026-v26';
+/* Version 27 (Claude, 22/12/2026) : les scripts Firebase sont gardés dès l'installation. Voir CHANGELOG.md. */
+const CACHE = 'egypte2026-v27';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'private.js', 'firebase-config.js', 'perdu.js', 'change.js', 'cherche.js', 'extras.js', 'timeline.js','gate.js','meteo.js','retour.js'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
+// Sans ces scripts, gate.js ne peut pas déverrouiller le site hors connexion (mêmes adresses que dans index.html)
+const FIREBASE = ['app', 'auth', 'firestore'].map(n => 'https://www.gstatic.com/firebasejs/10.12.2/firebase-' + n + '-compat.js');
+// En cas d'échec du téléchargement, on reprend la copie de l'ancien cache plutôt que de bloquer la mise à jour
+const garderFirebase = c => Promise.all(FIREBASE.map(u =>
+  fetch(u, {mode: 'no-cors'}).catch(() => caches.match(u)).then(r => r && c.put(u, r)).catch(() => {})));
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => garderFirebase(c))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Réseau d'abord (pour avoir la dernière version), cache si hors connexion
 self.addEventListener('fetch', e => {

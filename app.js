@@ -114,6 +114,8 @@
   // Hauteur de l'en-tête, pour que la barre « ← Accueil » reste collée juste dessous
   function hTop(){ var t = document.querySelector('.top'); if(t) document.documentElement.style.setProperty('--top-h', t.offsetHeight + 'px'); }
   hTop(); window.addEventListener('resize', hTop);
+  // L'en-tête est masqué (hauteur 0) tant que le site est verrouillé : on remesure quand il apparaît
+  if(window.ResizeObserver && document.querySelector('.top')) new ResizeObserver(hTop).observe(document.querySelector('.top'));
   function montrerPage(id){
     if(!estPage(id)) id = 'accueil';
     if(id === pageActive) return;
