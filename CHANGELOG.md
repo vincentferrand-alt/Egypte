@@ -13,6 +13,29 @@ réservation, téléphone, références, données bancaires ou de santé détail
 hors ce qui existe déjà) ; ne pas changer le design global, la navigation ni
 Firebase sans demande explicite de Vincent.
 
+## Version 27 — 22 décembre 2026, par Claude : hors connexion et bouton Accueil
+
+- Demande de Vincent : corriger deux défauts constatés sur la version 26,
+  rien d'autre.
+- Fiches d'urgence bloquées sans réseau : après une mise à jour, le nouveau
+  cache ne contenait pas les scripts Firebase tant que l'application n'avait
+  pas été ouverte une deuxième fois avec du réseau. Hors connexion, le
+  verrou restait donc fermé, y compris sur « Je suis perdu » et « Besoin de
+  sucre ».
+  - `sw.js` : les 3 scripts Firebase sont mis en cache dès l'installation,
+    avec reprise de l'ancienne copie si le téléchargement échoue.
+  - `gate.js` : l'appareil retient qu'un compte de la famille est connecté
+    (`egypte2026-famille` en localStorage, effacé à la déconnexion ou avec
+    un compte non autorisé). Si les scripts Firebase manquent, le site
+    s'ouvre quand même sur cet appareil. Un appareil jamais connecté reste
+    verrouillé.
+- Bouton « ← Accueil » caché sous l'en-tête en descendant dans une rubrique :
+  `app.js` mesurait l'en-tête pendant que le verrou le masquait (hauteur 0).
+  La mesure est refaite dès que l'en-tête apparaît.
+- `sw.js` : cache `egypte2026-v27`. Pied de page : « Version 27 ».
+- Pour continuer : si la version de Firebase change dans `index.html`,
+  changer aussi les adresses dans `sw.js` (liste `FIREBASE`).
+
 ## Version 26 — 20 décembre 2026, par Biloute : retour, quitter, logo
 
 - Retours de Vincent après test de la v24/v25.

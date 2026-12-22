@@ -9,6 +9,12 @@
   var btn = document.querySelector('#gate-login');
   function verrouiller(texte){ document.body.classList.add('verrouille'); if(texte) msg.textContent = texte; }
   function deverrouiller(){ document.body.classList.remove('verrouille'); }
+  // Version 27 : on retient sur l'appareil qu'un compte de la famille est connecte, pour que
+  // les fiches d'urgence s'ouvrent hors ligne meme si les scripts Firebase manquent.
+  var CLE = 'egypte2026-famille';
+  function retenir(oui){ try { if(oui) localStorage.setItem(CLE, '1'); else localStorage.removeItem(CLE); } catch(e){} }
+  function connu(){ try { return localStorage.getItem(CLE) === '1'; } catch(e){ return false; } }
+  if(typeof firebase === 'undefined' && connu()){ deverrouiller(); return; }
   if(typeof firebase === 'undefined' || !window.FIREBASE_CONFIG){
     verrouiller('Connexion internet necessaire pour la premiere ouverture. Recharge la page une fois en ligne.');
     btn.disabled = true; return;
@@ -16,10 +22,10 @@
   try { firebase.initializeApp(window.FIREBASE_CONFIG); } catch(e) { /* deja initialise par private.js */ }
   var auth = firebase.auth();
   auth.onAuthStateChanged(function(u){
-    if(!u){ verrouiller('Connecte-toi avec un compte Google de la famille.'); return; }
+    if(!u){ retenir(false); verrouiller('Connecte-toi avec un compte Google de la famille.'); return; }
     var email = (u.email || '').toLowerCase();
-    if(AUTORISES.indexOf(email) >= 0){ deverrouiller(); }
-    else { verrouiller('Le compte ' + u.email + ' n\u2019est pas autorise. Deconnecte-le puis reconnecte-toi avec un compte de la famille.'); }
+    if(AUTORISES.indexOf(email) >= 0){ retenir(true); deverrouiller(); }
+    else { retenir(false); verrouiller('Le compte ' + u.email + ' n\u2019est pas autorise. Deconnecte-le puis reconnecte-toi avec un compte de la famille.'); }
   });
   btn.addEventListener('click', function(){
     var p = new firebase.auth.GoogleAuthProvider();
