@@ -7,7 +7,6 @@
   var ZMAX = 8, DOUBLE = 3;
   var liste = [], i = 0, rots = [];          // rots : rotation choisie pour chaque photo (0, 90, 180, 270)
   var s = 1, x = 0, y = 0;                   // zoom et décalage par rapport au centre
-  var plein = false, partage = false;
 
   // ---- Affichage ----
   function base(){ // taille de l'image, rotation comprise, quand elle tient juste dans l'écran
@@ -48,19 +47,22 @@
     if(!l || !l.length) return;
     liste = l; i = 0; rots = l.map(function(){ return 0; }); doigts.clear();
     view.hidden = false; montrer();
-    try { if(view.requestFullscreen) view.requestFullscreen().catch(function(){}); } catch(e){}
+    // Pas de plein écran : Android y affiche un message qui recouvre les boutons du bas (version 29).
+    // On ajoute une étape dans l'historique pour que le geste retour ferme le document.
+    history.pushState({doc: true}, '', location.href);
   }
+  function cacher(){ view.hidden = true; liste = []; doigts.clear(); big.removeAttribute('src'); }
+  var retourVoulu = false;
   function fermer(){
     if(view.hidden) return;
-    view.hidden = true; plein = false; liste = []; doigts.clear(); big.removeAttribute('src');
-    try { if(document.fullscreenElement === view) document.exitFullscreen(); } catch(e){}
+    cacher();
+    if(history.state && history.state.doc){ retourVoulu = true; history.back(); }
   }
-  // Geste retour du téléphone : il quitte le plein écran, on ferme alors le document
-  document.addEventListener('fullscreenchange', function(){
-    if(document.fullscreenElement === view) plein = true;
-    else if(plein){ plein = false; if(!partage) fermer(); }
+  // stopImmediatePropagation : ce retour ne concerne que le document, retour.js (chargé après) ne doit pas le compter
+  window.addEventListener('popstate', function(e){
+    if(retourVoulu){ retourVoulu = false; e.stopImmediatePropagation(); return; }
+    if(!view.hidden){ cacher(); e.stopImmediatePropagation(); }
   });
-  window.addEventListener('popstate', fermer);
   if(window.ResizeObserver) new ResizeObserver(function(){ dessiner(); }).observe(stage);
   else window.addEventListener('resize', function(){ dessiner(); });
 
@@ -150,8 +152,7 @@
     // iPhone et iPad : la feuille de partage propose « Enregistrer l'image »
     var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if(ios && navigator.canShare && navigator.canShare({files: [f]})){
-      partage = true;
-      navigator.share({files: [f]}).catch(function(e){ if(e.name !== 'AbortError') info('Enregistrement impossible : ' + e.message); }).then(function(){ partage = false; });
+      navigator.share({files: [f]}).catch(function(e){ if(e.name !== 'AbortError') info('Enregistrement impossible : ' + e.message); });
       return;
     }
     var a = document.createElement('a'), u = URL.createObjectURL(f);

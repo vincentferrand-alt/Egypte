@@ -13,6 +13,18 @@ réservation, téléphone, références, données bancaires ou de santé détail
 hors ce qui existe déjà) ; ne pas changer le design global, la navigation ni
 Firebase sans demande explicite de Vincent.
 
+## Version 29 — 25 décembre 2026, par Claude : documents sans plein écran
+
+- Retour de Vincent sur son téléphone : à l'ouverture d'une photo, un message
+  gris d'Android (« Faites glisser votre doigt… pour quitter le plein écran »)
+  recouvrait les boutons du bas. Le site ne peut pas masquer ce message.
+- `visionneuse.js` : le document s'ouvre sur tout l'écran de l'application,
+  sans demander le plein écran à Android. Le message n'a plus lieu d'être.
+  Le geste retour ferme le document et reste dans la rubrique (étape
+  `{doc: true}` ajoutée à l'historique, sans effet sur `retour.js`).
+- `sw.js` : cache `egypte2026-v29`. Pied de page : « Version 29 ».
+- Pour continuer : ne pas remettre `requestFullscreen` dans la visionneuse.
+
 ## Version 28 — 25 décembre 2026, par Claude : zoom, rotation et enregistrement des documents
 
 - Demande de Vincent : zoomer facilement sur un document (QR code des cartes
