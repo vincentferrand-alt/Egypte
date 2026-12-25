@@ -333,7 +333,14 @@
     </div>
     <div id="ph-grid"></div>
   </div>
-  <div class="ph-view" id="ph-view" hidden><button class="btn" id="ph-close" type="button">Fermer</button><img id="ph-big" alt=""><p id="ph-cap"></p><div class="ph-navs"><button class="btn ph-nav" id="ph-prev" type="button">‹ Précédente</button><button class="btn ph-nav" id="ph-next" type="button">Suivante ›</button></div></div>
+  <div class="ph-view" id="ph-view" role="dialog" aria-label="Document en grand" hidden>
+    <div class="ph-haut"><p id="ph-cap"></p><button class="btn" id="ph-close" type="button">Fermer</button></div>
+    <div class="ph-stage" id="ph-stage"><img id="ph-big" alt="" draggable="false"><p id="ph-info" aria-live="polite"></p></div>
+    <div class="ph-navs">
+      <button class="btn" id="ph-moins" type="button" aria-label="Dézoomer">−</button><button class="btn" id="ph-plus" type="button" aria-label="Zoomer">+</button><button class="btn" id="ph-tourner" type="button">⟳ Tourner</button><button class="btn" id="ph-save" type="button">⬇ Enregistrer</button>
+      <button class="btn ph-nav" id="ph-prev" type="button">‹ Précédente</button><button class="btn ph-nav" id="ph-next" type="button">Suivante ›</button>
+    </div>
+  </div>
   <a class="retour retour-bas" href="#accueil" data-retour>← Retour à l'accueil</a>
 </section>
 
@@ -412,12 +419,13 @@
     <p id="quitter-msg" class="sub" aria-live="polite"></p>
   </div>
 </div>
-<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 27 · Fiches d'urgence hors connexion et bouton Accueil corrigés, 22 décembre 2026.</footer>
+<footer class="foot"><button class="btn ghost" type="button" id="btn-maj2">⟳ Mettre à jour l'application</button> <span id="maj-msg" class="sub" aria-live="polite"></span><br>Version 28 · Documents : zoom à deux doigts, rotation et enregistrement, 25 décembre 2026.</footer>
 <script src="app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="visionneuse.js"></script>
 <script src="private.js"></script>
 <script src="perdu.js"></script>
 <script src="change.js"></script>
