@@ -13,6 +13,32 @@ réservation, téléphone, références, données bancaires ou de santé détail
 hors ce qui existe déjà) ; ne pas changer le design global, la navigation ni
 Firebase sans demande explicite de Vincent.
 
+## Version 28 — 25 décembre 2026, par Claude : zoom, rotation et enregistrement des documents
+
+- Demande de Vincent : zoomer facilement sur un document (QR code des cartes
+  d'embarquement), ne plus passer à la photo suivante en posant deux doigts,
+  pouvoir l'afficher en paysage ou en portrait, et l'enregistrer sur le
+  téléphone. Aucun changement de Biloute depuis la version 27.
+- Nouveau `visionneuse.js` (chargé avant `private.js`) : toute la fenêtre
+  d'affichage en grand. `private.js` ne fait plus que lui passer les images
+  (`window.VISIONNEUSE.ouvrir`).
+  - Zoom à deux doigts jusqu'à 8 fois, double appui, boutons − et +,
+    déplacement à un doigt une fois zoomé.
+  - Un appui simple ne change plus de photo. On change avec les boutons, ou
+    en glissant un doigt quand l'image n'est pas zoomée. Un geste commencé
+    à deux doigts ne change jamais de photo.
+  - « Tourner » : rotation de l'image par quart de tour (l'application reste
+    en portrait, le manifest n'est pas modifié).
+  - « Enregistrer » : téléchargement direct sur Android et ordinateur, feuille
+    de partage sur iPhone. L'image est enregistrée dans le sens affiché.
+  - Le geste retour ferme le document quand il est en plein écran.
+- `index.html` : barre de boutons de la visionneuse, pied « Version 28 ».
+  `style.css` : styles `.ph-view`, `.ph-stage`, `.ph-haut`, `.ph-navs`.
+  `sw.js` : cache `egypte2026-v28`, `visionneuse.js` ajouté.
+- Pour continuer : les images sont réduites à 1600 pixels à l'ajout
+  (`shrink` et `pagesPdf` dans `private.js`, limite Firestore), c'est ce qui
+  borne la netteté au zoom maximal.
+
 ## Version 27 — 22 décembre 2026, par Claude : hors connexion et bouton Accueil
 
 - Demande de Vincent : corriger deux défauts constatés sur la version 26,

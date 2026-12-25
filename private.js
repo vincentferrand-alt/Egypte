@@ -123,32 +123,19 @@
   // ---- Galerie de photos (une photo par document voyage/photo-*, image réduite en JPEG) ----
   var phBox = document.querySelector('#prive-photos'), phGrid = document.querySelector('#ph-grid');
   var phAdd = document.querySelector('#ph-add'), phMsg = document.querySelector('#ph-msg');
-  var view = document.querySelector('#ph-view'), big = document.querySelector('#ph-big'), cap = document.querySelector('#ph-cap');
   var photos = {}, unsubPh = null;
   // Un « document » = une ou plusieurs photos (ex. recto + verso) partageant le même champ groupe.
-  var vue = {ids: [], i: 0};
   function groupes(){
     var g = {};
     Object.keys(photos).forEach(function(id){ var k = photos[id].groupe || id; (g[k] = g[k] || []).push(id); });
     Object.keys(g).forEach(function(k){ g[k].sort(function(a, b){ return (photos[a].ordre || 0) - (photos[b].ordre || 0) || (a < b ? -1 : 1); }); });
     return g;
   }
-  function montrer(){ var id = vue.ids[vue.i], p = photos[id]; if(!p) return;
-    big.src = p.img; big.alt = p.titre + (p.face ? ' ' + p.face : '');
-    cap.textContent = p.titre + (vue.ids.length > 1 ? ' · ' + (p.face || ('Photo ' + (vue.i + 1))) + ' (' + (vue.i + 1) + '/' + vue.ids.length + ')' : '');
-    view.querySelectorAll('.ph-nav').forEach(function(b){ b.hidden = vue.ids.length < 2; }); }
-  function showBig(ids){ vue = {ids: ids, i: 0}; montrer(); view.hidden = false;
-    try { if(view.requestFullscreen) view.requestFullscreen().catch(function(){}); } catch(e){} }
-  function closeBig(){ view.hidden = true; big.src = ''; try { if(document.fullscreenElement) document.exitFullscreen(); } catch(e){} }
-  function suiv(d){ if(vue.ids.length < 2) return; vue.i = (vue.i + d + vue.ids.length) % vue.ids.length; montrer(); }
-  document.querySelector('#ph-close').addEventListener('click', closeBig);
-  document.querySelector('#ph-prev').addEventListener('click', function(){ suiv(-1); });
-  document.querySelector('#ph-next').addEventListener('click', function(){ suiv(1); });
-  big.addEventListener('click', function(){ suiv(1); });
-  var tx = null;
-  view.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive: true});
-  view.addEventListener('touchend', function(e){ if(tx == null) return; var dx = e.changedTouches[0].clientX - tx; if(Math.abs(dx) > 50) suiv(dx < 0 ? 1 : -1); tx = null; });
-  document.addEventListener('keydown', function(e){ if(view.hidden) return; if(e.key === 'Escape') closeBig(); if(e.key === 'ArrowRight') suiv(1); if(e.key === 'ArrowLeft') suiv(-1); });
+  // Affichage en grand, zoom, rotation et enregistrement : voir visionneuse.js
+  function showBig(ids){
+    window.VISIONNEUSE.ouvrir(ids.map(function(id, n){ var p = photos[id];
+      return {img: p.img, legende: p.titre + (ids.length > 1 ? ' · ' + (p.face || ('Photo ' + (n + 1))) + ' (' + (n + 1) + '/' + ids.length + ')' : '')}; }));
+  }
   var CATS = [['passeport','Passeports'],['cni','Cartes d\'identité'],['avion','Documents d\'avion'],['sienna','Sienna : santé et diabète'],['plongee','Plongée'],['activite','Activités'],['divers','Captures diverses']];
   function card(k, ids){ var p = photos[ids[0]], n = ids.length;
     return '<div class="ph item"><button class="open" type="button" data-grp="' + esc(k) + '" aria-label="Agrandir ' + esc(p.titre) + '"><img src="' + p.img + '" alt="">' +
@@ -248,7 +235,7 @@
       photos = {}; deps = {}; qs.forEach(function(d){ if(d.id.indexOf('photo-') === 0) photos[d.id] = d.data(); else if(d.id.indexOf('dep-') === 0) deps[d.id] = d.data(); else if(d.id === 'activites') window.dispatchEvent(new CustomEvent('prive-activites', {detail: d.data()})); }); renderPhotos(); renderDeps();
     }, function(){ phBox.hidden = true; depBox.hidden = true; });
   }
-  function stopPhotos(){ if(unsubPh){ unsubPh(); unsubPh = null; } phBox.hidden = true; phGrid.innerHTML = ''; photos = {}; depBox.hidden = true; deps = {}; }
+  function stopPhotos(){ window.VISIONNEUSE.fermer(); if(unsubPh){ unsubPh(); unsubPh = null; } phBox.hidden = true; phGrid.innerHTML = ''; photos = {}; depBox.hidden = true; deps = {}; }
 
   var unsub = null;
   auth.onAuthStateChanged(function(u){

@@ -1,6 +1,6 @@
-/* Version 27 (Claude, 22/12/2026) : les scripts Firebase sont gardés dès l'installation. Voir CHANGELOG.md. */
-const CACHE = 'egypte2026-v27';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'private.js', 'firebase-config.js', 'perdu.js', 'change.js', 'cherche.js', 'extras.js', 'timeline.js','gate.js','meteo.js','retour.js'];
+/* Version 28 (Claude, 25/12/2026) : visionneuse.js ajouté aux fichiers gardés. Voir CHANGELOG.md. */
+const CACHE = 'egypte2026-v28';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'visionneuse.js', 'private.js', 'firebase-config.js', 'perdu.js', 'change.js', 'cherche.js', 'extras.js', 'timeline.js','gate.js','meteo.js','retour.js'];
 // Sans ces scripts, gate.js ne peut pas déverrouiller le site hors connexion (mêmes adresses que dans index.html)
 const FIREBASE = ['app', 'auth', 'firestore'].map(n => 'https://www.gstatic.com/firebasejs/10.12.2/firebase-' + n + '-compat.js');
 // En cas d'échec du téléchargement, on reprend la copie de l'ancien cache plutôt que de bloquer la mise à jour
